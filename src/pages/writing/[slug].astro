@@ -1,0 +1,58 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+	const posts = (await getCollection('writing')).filter((post) => !post.data.draft);
+	return posts.map((post) => ({
+		params: { slug: post.id },
+		props: { post },
+	}));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const formattedDate = new Intl.DateTimeFormat('en-US', {
+	year: 'numeric',
+	month: 'long',
+	day: 'numeric',
+}).format(post.data.pubDate);
+---
+
+<BaseLayout
+	title={post.data.title}
+	description={post.data.description}
+	ogImage={`/og/writing-${post.id}.png`}
+	ogType="article"
+>
+	<article class="container-editorial py-12 sm:py-18">
+		<nav aria-label="Breadcrumb" class="mb-8">
+			<a
+				href="/writing"
+				class="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors"
+			>
+				<span aria-hidden="true">←</span>
+				<span>All Writing</span>
+			</a>
+		</nav>
+
+		<header class="max-w-2xl space-y-4 pb-10 border-b border-[var(--border-subtle)]">
+			<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-[var(--ink-muted)]">
+				<time datetime={post.data.pubDate.toISOString()}>{formattedDate}</time>
+				{post.data.readingTime && (
+					<>
+						<span aria-hidden="true">·</span>
+						<span>{post.data.readingTime}</span>
+					</>
+				)}
+			</div>
+			<h1 class="display-title">{post.data.title}</h1>
+			<p class="text-base leading-relaxed text-[var(--ink-secondary)]">{post.data.description}</p>
+		</header>
+
+		<div class="mt-10 prose-japandi">
+			<Content />
+		</div>
+	</article>
+</BaseLayout>

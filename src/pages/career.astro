@@ -1,0 +1,232 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CopyEmailButton from '../components/CopyEmailButton';
+import { CAREER } from '../data/career';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+	title="Career"
+	description="Experience at Google, AWS, Capital One, Northwestern University, and Project Olympus — Gerald (Jerry) Han."
+	ogImage="/og/career.png"
+	includePersonSchema={true}
+>
+	<div class="container-editorial py-14 sm:py-20">
+		<!-- Print-only Resume Header -->
+		<div class="print-only mb-6 border-b border-neutral-300 pb-4">
+			<h1 class="font-serif text-3xl text-neutral-900">{SITE.fullName}</h1>
+			<p class="mt-1 text-sm text-neutral-700">
+				{SITE.role}, {SITE.company} · Mountain View, CA · {SITE.email} · jerryhan.co · github.com/jerry-hannn
+			</p>
+		</div>
+
+		<!-- Screen Header -->
+		<header class="no-print max-w-2xl space-y-5 pb-12 border-b border-[var(--border-subtle)]">
+			<p class="eyebrow">Career &amp; Resume</p>
+			<h1 class="display-title">{CAREER.headline}</h1>
+			<p class="text-[1.03rem] leading-[1.72] text-[var(--ink-secondary)] max-w-[60ch]">
+				{CAREER.intro}
+			</p>
+
+			<div class="flex flex-wrap items-center gap-3 pt-2">
+				{CAREER.resumePdfPath && (
+					<a
+						href={CAREER.resumePdfPath}
+						download
+						class="inline-flex items-center gap-2 rounded-lg bg-[var(--ink-primary)] px-4 py-2 text-sm font-medium text-[var(--bg-canvas)] hover:opacity-90 transition-opacity min-h-[40px]"
+					>
+						<span>Download Resume (PDF)</span>
+					</a>
+				)}
+
+				<button
+					type="button"
+					id="print-resume-btn"
+					class="inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-4 py-2 text-sm font-medium text-[var(--ink-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer min-h-[40px]"
+				>
+					<span>Print / Save as PDF</span>
+				</button>
+
+				<CopyEmailButton email={SITE.email} variant="button" label={SITE.email} client:idle />
+
+				<a
+					href={SITE.links.linkedin}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="editorial-link text-sm text-[var(--ink-secondary)] px-1 py-2"
+				>
+					LinkedIn ↗
+				</a>
+			</div>
+		</header>
+
+		<!-- Experience -->
+		<section class="py-12 border-b border-[var(--border-subtle)]" aria-labelledby="experience-heading">
+			<div class="mb-8 flex items-baseline justify-between gap-4">
+				<h2 id="experience-heading" class="section-heading">Experience</h2>
+				<span class="eyebrow">2023 — Present</span>
+			</div>
+
+			<ol class="space-y-10">
+				{CAREER.experience.map((item) => (
+					<li class="reveal-scroll grid gap-3 sm:grid-cols-12 sm:gap-8">
+						<div class="sm:col-span-4 space-y-1">
+							<p class="font-mono text-xs text-[var(--ink-muted)] tabular-nums">{item.period}</p>
+							<p class="text-xs text-[var(--ink-muted)]">{item.location}</p>
+							{item.current && (
+								<span class="inline-flex items-center gap-1.5 pt-1 font-mono text-[11px] text-[var(--accent)]">
+									<span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+									Current
+								</span>
+							)}
+						</div>
+
+						<div class="sm:col-span-8 space-y-3">
+							<div>
+								<h3 class="font-serif text-xl sm:text-2xl text-[var(--ink-primary)] leading-snug">
+									{item.role}
+								</h3>
+								<p class="text-sm font-medium text-[var(--ink-secondary)] mt-0.5">{item.company}</p>
+							</div>
+
+							{item.summary && (
+								<p class="text-[0.95rem] leading-relaxed text-[var(--ink-secondary)]">{item.summary}</p>
+							)}
+
+							<ul class="space-y-2 text-sm leading-relaxed text-[var(--ink-secondary)] list-disc pl-4 marker:text-[var(--accent)]">
+								{item.highlights.map((bullet) => (
+									<li>{bullet}</li>
+								))}
+							</ul>
+
+							<ul class="no-print flex flex-wrap gap-1.5 pt-1" aria-label="Technologies">
+								{item.tags.map((tag) => (
+									<li class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--ink-muted)]">
+										{tag}
+									</li>
+								))}
+							</ul>
+						</div>
+					</li>
+				))}
+			</ol>
+		</section>
+
+		<!-- Education -->
+		<section class="py-12 border-b border-[var(--border-subtle)]" aria-labelledby="education-heading">
+			<div class="mb-8 flex items-baseline justify-between gap-4">
+				<h2 id="education-heading" class="section-heading">Education</h2>
+				<span class="eyebrow">Northwestern ’26</span>
+			</div>
+
+			<div class="space-y-8">
+				{CAREER.education.map((edu) => (
+					<div class="reveal-scroll grid gap-3 sm:grid-cols-12 sm:gap-8">
+						<div class="sm:col-span-4 space-y-1">
+							<p class="font-mono text-xs text-[var(--ink-muted)] tabular-nums">{edu.period}</p>
+							<p class="text-xs text-[var(--ink-muted)]">{edu.location}</p>
+							<p class="font-mono text-xs text-[var(--accent)] pt-1 tabular-nums">{edu.gpa}</p>
+						</div>
+
+						<div class="sm:col-span-8 space-y-3">
+							<div>
+								<h3 class="font-serif text-xl sm:text-2xl text-[var(--ink-primary)]">{edu.school}</h3>
+								<p class="text-sm font-medium text-[var(--ink-secondary)] mt-0.5">{edu.degree}</p>
+							</div>
+
+							<div class="space-y-1">
+								<p class="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
+									Coursework
+								</p>
+								<p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+									{edu.coursework.join(' · ')}
+								</p>
+							</div>
+
+							<div class="space-y-1">
+								<p class="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
+									Activities
+								</p>
+								<p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+									{edu.activities.join(' · ')}
+								</p>
+							</div>
+						</div>
+					</div>
+				))}
+			</div>
+		</section>
+
+		<!-- Leadership & Hackathons -->
+		<section class="py-12 border-b border-[var(--border-subtle)]" aria-labelledby="leadership-heading">
+			<div class="mb-8 flex items-baseline justify-between gap-4">
+				<h2 id="leadership-heading" class="section-heading">Leadership &amp; Hackathons</h2>
+				<span class="eyebrow">Campus</span>
+			</div>
+
+			<ol class="space-y-8">
+				{CAREER.leadership.map((item) => (
+					<li class="reveal-scroll grid gap-3 sm:grid-cols-12 sm:gap-8">
+						<div class="sm:col-span-4">
+							<p class="font-mono text-xs text-[var(--ink-muted)] tabular-nums">{item.period}</p>
+						</div>
+						<div class="sm:col-span-8 space-y-2.5">
+							<div>
+								<h3 class="font-serif text-xl text-[var(--ink-primary)]">{item.title}</h3>
+								<p class="font-mono text-xs text-[var(--accent)] mt-0.5">{item.role}</p>
+							</div>
+							<ul class="space-y-1.5 text-sm leading-relaxed text-[var(--ink-secondary)] list-disc pl-4 marker:text-[var(--accent)]">
+								{item.highlights.map((line) => (
+									<li>{line}</li>
+								))}
+							</ul>
+							{item.tags && item.tags.length > 0 && (
+								<ul class="no-print flex flex-wrap gap-1.5 pt-1" aria-label="Stack">
+									{item.tags.map((tag) => (
+										<li class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--ink-muted)]">
+											{tag}
+										</li>
+									))}
+								</ul>
+							)}
+						</div>
+					</li>
+				))}
+			</ol>
+		</section>
+
+		<!-- Skills -->
+		<section class="pt-12" aria-labelledby="skills-heading">
+			<div class="mb-8 flex items-baseline justify-between gap-4">
+				<h2 id="skills-heading" class="section-heading">Skills</h2>
+				<span class="eyebrow">Technical</span>
+			</div>
+
+			<div class="reveal-scroll grid gap-6 sm:grid-cols-2">
+				{CAREER.skills.map((group) => (
+					<div class="surface-card p-5 space-y-2.5">
+						<h3 class="font-mono text-xs uppercase tracking-[0.08em] text-[var(--ink-muted)] font-normal">
+							{group.category}
+						</h3>
+						<p class="text-sm leading-relaxed text-[var(--ink-primary)]">
+							{group.items.join(' · ')}
+						</p>
+					</div>
+				))}
+			</div>
+		</section>
+	</div>
+</BaseLayout>
+
+<script>
+	function bindPrintButton() {
+		const btn = document.getElementById('print-resume-btn');
+		if (btn && btn.dataset.bound !== 'true') {
+			btn.dataset.bound = 'true';
+			btn.addEventListener('click', () => window.print());
+		}
+	}
+
+	document.addEventListener('astro:page-load', bindPrintButton);
+	bindPrintButton();
+</script>

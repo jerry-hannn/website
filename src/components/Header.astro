@@ -1,0 +1,238 @@
+---
+import Monogram from './Monogram.astro';
+import { PRIMARY_NAV, SITE } from '../data/site';
+
+interface Props {
+	currentPath: string;
+	hasWriting: boolean;
+}
+
+const { currentPath, hasWriting } = Astro.props;
+
+const navItems = hasWriting
+	? [...PRIMARY_NAV, { label: 'Writing', href: '/writing' }]
+	: PRIMARY_NAV;
+
+function isActive(href: string, path: string): boolean {
+	if (href === '/') return path === '/' || path === '';
+	return path === href || path.startsWith(`${href}/`);
+}
+---
+
+<header class="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[color-mix(in_oklab,var(--bg-canvas)_88%,transparent)] backdrop-blur-md">
+	<div class="container-editorial flex h-16 items-center justify-between gap-4">
+		<a
+			href="/"
+			class="group inline-flex items-center gap-2.5 text-[var(--ink-primary)] no-underline min-h-[40px]"
+		>
+			<Monogram
+				size={26}
+				class="transition-transform duration-300 ease-[var(--ease-japandi)] group-hover:scale-[1.04]"
+			/>
+			<span class="font-serif text-[1.06rem] tracking-[-0.015em] text-[var(--ink-primary)]">
+				{SITE.name}
+			</span>
+		</a>
+
+		<nav aria-label="Primary" class="hidden sm:block">
+			<ul class="flex items-center gap-1">
+				{navItems.map((item) => {
+					const active = isActive(item.href, currentPath);
+					return (
+						<li>
+							<a
+								href={item.href}
+								aria-current={active ? 'page' : undefined}
+								class={`relative inline-flex items-center px-3 py-2 text-sm rounded-lg transition-colors duration-200 min-h-[38px] ${
+									active
+										? 'text-[var(--ink-primary)] font-medium'
+										: 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-hover)]'
+								}`}
+							>
+								{item.label}
+								{active && (
+									<span
+										aria-hidden="true"
+										class="absolute inset-x-3 bottom-1 h-[1.5px] rounded-full bg-[var(--accent)]"
+									/>
+								)}
+							</a>
+						</li>
+					);
+				})}
+			</ul>
+		</nav>
+
+		<div class="flex items-center gap-1.5">
+			<button
+				type="button"
+				id="open-command-palette-btn"
+				aria-label="Open command palette"
+				class="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-2.5 py-1.5 text-xs text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] transition-colors duration-200 cursor-pointer min-h-[36px]"
+			>
+				<svg
+					class="h-3.5 w-3.5"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.8"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<circle cx="11" cy="11" r="8"></circle>
+					<path d="m21 21-4.3-4.3"></path>
+				</svg>
+				<span class="hidden md:inline font-mono text-[11px]">⌘K</span>
+			</button>
+
+			<button
+				type="button"
+				id="theme-toggle-btn"
+				class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] transition-colors duration-200 cursor-pointer"
+			>
+				<span class="theme-icon-to-dark items-center justify-center">
+					<svg
+						class="h-4 w-4"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.75"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+					</svg>
+					<span class="visually-hidden">Switch to dark theme</span>
+				</span>
+				<span class="theme-icon-to-light items-center justify-center">
+					<svg
+						class="h-4 w-4"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.75"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<circle cx="12" cy="12" r="4"></circle>
+						<path d="M12 2v2"></path>
+						<path d="M12 20v2"></path>
+						<path d="m4.93 4.93 1.41 1.41"></path>
+						<path d="m17.66 17.66 1.41 1.41"></path>
+						<path d="M2 12h2"></path>
+						<path d="M20 12h2"></path>
+						<path d="m6.34 17.66-1.41 1.41"></path>
+						<path d="m19.07 4.93-1.41 1.41"></path>
+					</svg>
+					<span class="visually-hidden">Switch to light theme</span>
+				</span>
+			</button>
+
+			<button
+				type="button"
+				id="mobile-menu-btn"
+				aria-expanded="false"
+				aria-controls="mobile-nav-panel"
+				aria-label="Toggle navigation menu"
+				class="inline-flex sm:hidden h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] transition-colors duration-200 cursor-pointer"
+			>
+				<svg
+					class="h-4 w-4"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.75"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<line x1="4" x2="20" y1="8" y2="8"></line>
+					<line x1="4" x2="20" y1="16" y2="16"></line>
+				</svg>
+			</button>
+		</div>
+	</div>
+
+	<nav
+		id="mobile-nav-panel"
+		aria-label="Mobile"
+		hidden
+		class="sm:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
+	>
+		<ul class="container-editorial py-3 flex flex-col gap-1">
+			{navItems.map((item) => {
+				const active = isActive(item.href, currentPath);
+				return (
+					<li>
+						<a
+							href={item.href}
+							aria-current={active ? 'page' : undefined}
+							class={`flex items-center justify-between rounded-lg px-3 py-2.5 text-sm min-h-[44px] ${
+								active
+									? 'bg-[var(--bg-surface)] text-[var(--ink-primary)] font-medium'
+									: 'text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)]'
+							}`}
+						>
+							<span>{item.label}</span>
+							{active && (
+								<span
+									aria-hidden="true"
+									class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
+								/>
+							)}
+						</a>
+					</li>
+				);
+			})}
+		</ul>
+	</nav>
+</header>
+
+<script>
+	import { toggleColorScheme, applyMetaScheme, getStoredScheme } from '../lib/theme';
+
+	function bindHeaderControls() {
+		const themeBtn = document.getElementById('theme-toggle-btn');
+		if (themeBtn && themeBtn.dataset.bound !== 'true') {
+			themeBtn.dataset.bound = 'true';
+			themeBtn.addEventListener('click', () => {
+				toggleColorScheme();
+			});
+		}
+
+		const paletteBtn = document.getElementById('open-command-palette-btn');
+		if (paletteBtn && paletteBtn.dataset.bound !== 'true') {
+			paletteBtn.dataset.bound = 'true';
+			paletteBtn.addEventListener('click', () => {
+				window.dispatchEvent(new CustomEvent('jerryhan:open-palette'));
+			});
+		}
+
+		const menuBtn = document.getElementById('mobile-menu-btn');
+		const panel = document.getElementById('mobile-nav-panel');
+		if (menuBtn && panel && menuBtn.dataset.bound !== 'true') {
+			menuBtn.dataset.bound = 'true';
+			menuBtn.addEventListener('click', () => {
+				const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+				menuBtn.setAttribute('aria-expanded', String(!expanded));
+				panel.hidden = expanded;
+			});
+		}
+	}
+
+	// Sync theme if changed in another tab
+	if (!(window as unknown as { __jhThemeStorageBound?: boolean }).__jhThemeStorageBound) {
+		(window as unknown as { __jhThemeStorageBound?: boolean }).__jhThemeStorageBound = true;
+		window.addEventListener('storage', (event) => {
+			if (event.key === 'color-scheme') {
+				applyMetaScheme(getStoredScheme());
+			}
+		});
+	}
+
+	document.addEventListener('astro:page-load', bindHeaderControls);
+	bindHeaderControls();
+</script>

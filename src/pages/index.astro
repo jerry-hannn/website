@@ -1,0 +1,214 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectVisual from '../components/ProjectVisual.astro';
+import DkStatusBadge from '../components/DkStatusBadge';
+import CopyEmailButton from '../components/CopyEmailButton';
+import { SITE } from '../data/site';
+import { NOW } from '../data/now';
+
+const projects = (await getCollection('projects'))
+	.filter((p) => p.data.featured)
+	.sort((a, b) => a.data.order - b.data.order)
+	.slice(0, 3);
+---
+
+<BaseLayout
+	title={SITE.name}
+	description={SITE.description}
+	ogImage="/og/home.png"
+	includePersonSchema={true}
+>
+	<!-- Hero -->
+	<section class="container-editorial pt-16 pb-16 sm:pt-24 sm:pb-20">
+		<div class="max-w-2xl space-y-6">
+			<p class="eyebrow">
+				{SITE.company} · {SITE.location}
+			</p>
+
+			<h1 class="display-title">
+				Software engineer working on C++ systems at Google.
+			</h1>
+
+			<p class="text-[1.06rem] leading-[1.72] text-[var(--ink-secondary)] max-w-[58ch]">
+				I’m <span class="text-[var(--ink-primary)] font-medium">Jerry Han</span> — Northwestern CS ’26
+				(Systems), previously interning at AWS and Capital One. At Google I profile and tune C++ mobile ad
+				serving infrastructure. Outside work I build sports pricing models, iOS apps, and small tools for
+				myself.
+			</p>
+
+			<div class="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
+				<a
+					href="/career"
+					class="inline-flex items-center gap-2 rounded-lg bg-[var(--ink-primary)] px-4 py-2.5 text-sm font-medium text-[var(--bg-canvas)] hover:opacity-90 transition-opacity duration-200 min-h-[42px]"
+				>
+					<span>Career &amp; Resume</span>
+					<span aria-hidden="true">→</span>
+				</a>
+				<a href="/projects" class="editorial-link text-sm py-2">
+					Projects
+				</a>
+				<a href="/lab" class="editorial-link text-sm py-2">
+					Lab &amp; Now
+				</a>
+				<CopyEmailButton email={SITE.email} client:idle />
+			</div>
+		</div>
+	</section>
+
+	<!-- Pulse Strip: Now + Live DKeX Instance -->
+	<section class="border-y border-[var(--border-subtle)] bg-[color-mix(in_oklab,var(--bg-surface)_55%,transparent)]">
+		<div class="container-editorial py-8">
+			<div class="grid gap-8 md:grid-cols-2 md:gap-12">
+				<div class="space-y-2">
+					<div class="flex items-center justify-between gap-3">
+						<p class="eyebrow">Now · {NOW.updated}</p>
+						<a
+							href="/lab"
+							class="font-mono text-xs text-[var(--ink-muted)] hover:text-[var(--accent)] transition-colors"
+						>
+							More in /lab →
+						</a>
+					</div>
+					<p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+						{NOW.summary}
+					</p>
+				</div>
+
+				<div class="space-y-2 md:border-l md:border-[var(--border-subtle)] md:pl-10">
+					<div class="flex items-center justify-between gap-3">
+						<p class="eyebrow">Live on Oracle VM</p>
+						<a
+							href="/projects/dk-predictions-model"
+							class="font-mono text-xs text-[var(--ink-muted)] hover:text-[var(--accent)] transition-colors"
+						>
+							How it works →
+						</a>
+					</div>
+					<p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+						DKeX (NFL &amp; NBA pricing engine) served through a Cloudflare Tunnel.
+					</p>
+					<div class="pt-1">
+						<DkStatusBadge variant="inline" client:idle />
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Selected Projects -->
+	<section class="container-editorial py-18 sm:py-24">
+		<div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+			<div class="space-y-2">
+				<p class="eyebrow">Projects</p>
+				<h2 class="section-heading">Selected work</h2>
+			</div>
+			<a href="/projects" class="editorial-link text-sm text-[var(--ink-secondary)]">
+				All projects →
+			</a>
+		</div>
+
+		<div class="space-y-12">
+			{projects.map((project, index) => (
+				<article class="reveal-scroll group grid gap-6 md:grid-cols-12 md:items-center md:gap-10 pb-12 border-b border-[var(--border-subtle)] last:border-b-0 last:pb-0">
+					<a
+						href={`/projects/${project.id}`}
+						class={`block md:col-span-6 ${index % 2 === 1 ? 'md:order-2' : ''}`}
+						aria-label={`Read notes on ${project.data.title}`}
+					>
+						<div
+							transition:name={`project-visual-${project.id}`}
+							class="transition-transform duration-300 ease-[var(--ease-japandi)] group-hover:-translate-y-0.5"
+						>
+							<ProjectVisual
+								kind={project.data.visualKind}
+								screenshot={project.data.screenshot}
+								screenshotAlt={project.data.screenshotAlt}
+								title={project.data.title}
+							/>
+						</div>
+					</a>
+
+					<div class={`space-y-3.5 md:col-span-6 ${index % 2 === 1 ? 'md:order-1' : ''}`}>
+						<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-[var(--ink-muted)]">
+							<span>{project.data.year}</span>
+							<span aria-hidden="true">·</span>
+							<span>{project.data.category}</span>
+							<span aria-hidden="true">·</span>
+							<span class={project.data.status === 'Live' ? 'text-[var(--accent)]' : ''}>
+								{project.data.status}
+							</span>
+						</div>
+
+						<h3
+							transition:name={`project-title-${project.id}`}
+							class="font-serif text-2xl sm:text-[1.7rem] leading-snug tracking-[-0.02em]"
+						>
+							<a
+								href={`/projects/${project.id}`}
+								class="text-[var(--ink-primary)] hover:text-[var(--accent)] transition-colors duration-200"
+							>
+								{project.data.title}
+							</a>
+						</h3>
+
+						<p class="text-[0.96rem] leading-relaxed text-[var(--ink-secondary)]">
+							{project.data.tagline}
+						</p>
+
+						<ul class="flex flex-wrap gap-1.5 pt-1" aria-label="Technologies used">
+							{project.data.stack.slice(0, 5).map((tech) => (
+								<li class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--ink-muted)]">
+									{tech}
+								</li>
+							))}
+						</ul>
+
+						<div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-sm">
+							<a href={`/projects/${project.id}`} class="editorial-link font-medium">
+								Read more →
+							</a>
+							{project.data.liveUrl && (
+								<a
+									href={project.data.liveUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="editorial-link text-[var(--ink-secondary)]"
+								>
+									{project.data.liveLabel ?? 'Live site'} ↗
+								</a>
+							)}
+						</div>
+					</div>
+				</article>
+			))}
+		</div>
+	</section>
+
+	<!-- Closing Contact -->
+	<section class="container-editorial pb-20">
+		<div class="reveal-scroll surface-card px-6 py-8 sm:px-9 sm:py-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+			<div class="space-y-2 max-w-lg">
+				<p class="eyebrow">Contact</p>
+				<h2 class="font-serif text-2xl text-[var(--ink-primary)]">
+					Say hi.
+				</h2>
+				<p class="text-sm text-[var(--ink-secondary)]">
+					Best way to reach me is <a href={`mailto:${SITE.email}`} class="editorial-link">{SITE.email}</a>.
+					Always happy to chat about systems, side projects, or whatever you’re working on.
+				</p>
+			</div>
+
+			<div class="flex flex-wrap items-center gap-3 shrink-0">
+				<CopyEmailButton email={SITE.email} variant="button" label="Copy hi@jerryhan.co" client:idle />
+				<a
+					href="/lab"
+					class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] px-3.5 py-2 text-sm text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] transition-colors min-h-[40px]"
+				>
+					<span>Visit /lab</span>
+					<span aria-hidden="true">→</span>
+				</a>
+			</div>
+		</div>
+	</section>
+</BaseLayout>

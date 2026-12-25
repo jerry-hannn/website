@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import KaresansuiCanvas from '../components/lab/KaresansuiCanvas';
+import EventContractKellyTool from '../components/lab/EventContractKellyTool';
+import { NOW, USES } from '../data/now';
+---
+
+<BaseLayout
+	title="Lab & Now"
+	description="What Jerry Han is working on right now, small browser experiments, and daily tools."
+	ogImage="/og/lab.png"
+>
+	<div class="container-editorial py-14 sm:py-20 space-y-18">
+		<!-- Header -->
+		<header class="max-w-2xl space-y-5 pb-10 border-b border-[var(--border-subtle)]">
+			<p class="eyebrow">Lab · Now · Uses</p>
+			<h1 class="display-title">Now, small experiments, and my setup.</h1>
+			<p class="text-[1.03rem] leading-[1.72] text-[var(--ink-secondary)] max-w-[60ch]">
+				What I’m spending time on lately, a couple of interactive things that run entirely in the browser,
+				and the tools I use day to day.
+			</p>
+		</header>
+
+		<!-- Now Section -->
+		<section aria-labelledby="now-heading" class="space-y-8">
+			<div class="flex flex-wrap items-baseline justify-between gap-3">
+				<h2 id="now-heading" class="section-heading">Now</h2>
+				<span class="font-mono text-xs text-[var(--ink-muted)]">
+					Updated {NOW.updated} · {NOW.location}
+				</span>
+			</div>
+
+			<div class="grid gap-6 md:grid-cols-3">
+				{NOW.sections.map((section) => (
+					<div class="reveal-scroll surface-card p-5 sm:p-6 space-y-3.5">
+						<h3 class="eyebrow font-normal text-[var(--accent)]">{section.label}</h3>
+						<ul class="space-y-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+							{section.items.map((item) => (
+								<li class="pl-3 border-l border-[var(--border-subtle)]">{item}</li>
+							))}
+						</ul>
+					</div>
+				))}
+			</div>
+		</section>
+
+		<!-- Interactive Experiments -->
+		<section aria-labelledby="studies-heading" class="space-y-8">
+			<div class="flex flex-wrap items-baseline justify-between gap-3">
+				<h2 id="studies-heading" class="section-heading">Playground</h2>
+				<span class="eyebrow">Client-Side Only</span>
+			</div>
+
+			<div class="space-y-10">
+				<KaresansuiCanvas client:idle />
+				<EventContractKellyTool client:idle />
+			</div>
+		</section>
+
+		<!-- Uses & Tooling -->
+		<section aria-labelledby="uses-heading" class="space-y-8 pt-4 border-t border-[var(--border-subtle)]">
+			<div class="flex flex-wrap items-baseline justify-between gap-3">
+				<h2 id="uses-heading" class="section-heading">Uses</h2>
+				<span class="eyebrow">Setup</span>
+			</div>
+
+			<div class="divide-y divide-[var(--border-subtle)]">
+				{USES.map((group) => (
+					<div class="reveal-scroll grid gap-4 py-7 sm:grid-cols-12 sm:gap-8">
+						<div class="sm:col-span-4">
+							<h3 class="font-mono text-xs uppercase tracking-[0.08em] text-[var(--ink-muted)] font-normal">
+								{group.category}
+							</h3>
+						</div>
+						<ul class="sm:col-span-8 space-y-5">
+							{group.entries.map((entry) => (
+								<li class="space-y-1">
+									<div class="text-sm font-medium text-[var(--ink-primary)]">
+										{entry.href ? (
+											<a
+												href={entry.href}
+												target="_blank"
+												rel="noopener noreferrer"
+												class="editorial-link"
+											>
+												{entry.name} ↗
+											</a>
+										) : (
+											entry.name
+										)}
+									</div>
+									<p class="text-sm leading-relaxed text-[var(--ink-secondary)]">{entry.note}</p>
+								</li>
+							))}
+						</ul>
+					</div>
+				))}
+			</div>
+		</section>
+	</div>
+</BaseLayout>

@@ -1,0 +1,36 @@
+---
+title: 'Multiplayer Catan'
+shortTitle: 'Catan'
+tagline: 'Browser-based multiplayer Settlers of Catan served from a single Express + Socket.io port for quick games with friends.'
+summary: 'React 19, Vite 8, Express 5, and Socket.io app serving both frontend and real-time room state from one process.'
+year: '2026'
+order: 4
+featured: false
+status: 'Shipped'
+category: 'Multiplayer'
+role: 'Creator'
+stack: ['React 19', 'Vite 8', 'Express 5', 'Socket.io', 'JavaScript']
+repoUrl: 'https://github.com/jerry-hannn/catan'
+visualKind: 'catan'
+metrics:
+  - label: 'Sync'
+    value: 'Socket.io Rooms'
+  - label: 'Hosting'
+    value: 'Single-Port Express 5'
+  - label: 'Client'
+    value: 'React 19 · Vite 8'
+  - label: 'Join Flow'
+    value: 'Zero-Config URL'
+highlights:
+  - 'Serves the built React client and Socket.io game server from one Express 5 port so hosting behind a tunnel takes one command.'
+  - 'Syncs hex board state, dice payouts, settlement/road rules, trades, and robber moves across players in real time.'
+  - 'Friends open a single link in any browser without setting env vars or running anything locally.'
+---
+
+## How It Works
+
+Running a React frontend on one port and a Socket.io server on another is annoying when you just want to send friends a link to play. **Multiplayer Catan** packs both into a single Node process on port `3001`:
+
+1. **Authoritative Server**: Express 5 + Socket.io owns room lobbies, turn order, dice resource payouts, placement validation, trades, and robber movement.
+2. **Co-Hosted Frontend**: The server serves `client/dist` directly, so Socket.io connects back to `window.location.origin` with no CORS setup or hardcoded hosts.
+3. **One-Link Play**: Point a tunnel (Cloudflare Tunnel or ngrok) at port `3001` and anyone with the URL can join from desktop or mobile.

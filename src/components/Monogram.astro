@@ -1,0 +1,42 @@
+---
+interface Props {
+	size?: number;
+	class?: string;
+	decorative?: boolean;
+}
+
+const { size = 28, class: className = '', decorative = true } = Astro.props;
+---
+
+<svg
+	xmlns="http://www.w3.org/2000/svg"
+	viewBox="0 0 64 64"
+	width={size}
+	height={size}
+	class={className}
+	aria-hidden={decorative ? 'true' : undefined}
+	role={decorative ? undefined : 'img'}
+	aria-label={decorative ? undefined : 'Jerry Han JH monogram'}
+>
+	<rect
+		x="2"
+		y="2"
+		width="60"
+		height="60"
+		rx="14"
+		fill="var(--ink-primary)"
+		stroke="var(--border-subtle)"
+		stroke-width="1.5"
+	/>
+	<path
+		d="M25.25 18 V37.5 A5.75 5.75 0 0 1 13.75 37.5"
+		fill="none"
+		stroke="var(--bg-canvas)"
+		stroke-width="5.5"
+		stroke-linecap="butt"
+	/>
+	<path
+		d="M33.5 18 H39 V29.25 H47.5 V18 H53 V46 H47.5 V34.75 H39 V46 H33.5 Z"
+		fill="var(--bg-canvas)"
+	/>
+</svg>

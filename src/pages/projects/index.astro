@@ -1,0 +1,116 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectVisual from '../../components/ProjectVisual.astro';
+import DkStatusBadge from '../../components/DkStatusBadge';
+
+const projects = (await getCollection('projects')).sort(
+	(a, b) => a.data.order - b.data.order,
+);
+---
+
+<BaseLayout
+	title="Projects"
+	description="Side projects by Jerry Han: DKeX sports pricing engine, Duet iOS finance app, Tech Salary Tax Calculator, and Multiplayer Catan."
+	ogImage="/og/projects.png"
+>
+	<div class="container-editorial py-14 sm:py-20">
+		<header class="max-w-2xl space-y-5 pb-10">
+			<p class="eyebrow">Projects</p>
+			<h1 class="display-title">Things I’ve built.</h1>
+			<p class="text-[1.03rem] leading-[1.72] text-[var(--ink-secondary)] max-w-[60ch]">
+				Side projects across sports modeling, native iOS, compensation math, and multiplayer web games.
+			</p>
+		</header>
+
+		<!-- Live Oracle VM / Tunnel Pulse Banner -->
+		<div class="mb-12">
+			<DkStatusBadge variant="card" client:load />
+		</div>
+
+		<!-- Project Grid -->
+		<div class="grid gap-10 md:grid-cols-2">
+			{projects.map((project) => (
+				<article class="reveal-scroll surface-card surface-card-interactive flex flex-col overflow-hidden p-4 sm:p-5">
+					<a
+						href={`/projects/${project.id}`}
+						class="block mb-5"
+						aria-label={`Read notes on ${project.data.title}`}
+					>
+						<div transition:name={`project-visual-${project.id}`}>
+							<ProjectVisual
+								kind={project.data.visualKind}
+								screenshot={project.data.screenshot}
+								screenshotAlt={project.data.screenshotAlt}
+								title={project.data.title}
+							/>
+						</div>
+					</a>
+
+					<div class="flex flex-1 flex-col space-y-3 px-1">
+						<div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[var(--ink-muted)]">
+							<span>
+								{project.data.year} · {project.data.category}
+							</span>
+							<span class={project.data.status === 'Live' ? 'text-[var(--accent)] font-medium' : ''}>
+								{project.data.status}
+							</span>
+						</div>
+
+						<h2
+							transition:name={`project-title-${project.id}`}
+							class="font-serif text-2xl leading-snug tracking-[-0.02em]"
+						>
+							<a
+								href={`/projects/${project.id}`}
+								class="text-[var(--ink-primary)] hover:text-[var(--accent)] transition-colors"
+							>
+								{project.data.title}
+							</a>
+						</h2>
+
+						<p class="text-sm leading-relaxed text-[var(--ink-secondary)] flex-1">
+							{project.data.tagline}
+						</p>
+
+						<ul class="flex flex-wrap gap-1.5 pt-2" aria-label="Stack">
+							{project.data.stack.slice(0, 4).map((tech) => (
+								<li class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-muted)]">
+									{tech}
+								</li>
+							))}
+						</ul>
+
+						<div class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4 mt-2 text-sm">
+							<a href={`/projects/${project.id}`} class="editorial-link font-medium">
+								Read more →
+							</a>
+							<div class="flex items-center gap-4">
+								{project.data.liveUrl && (
+									<a
+										href={project.data.liveUrl}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="editorial-link text-xs font-mono text-[var(--accent)]"
+									>
+										Live ↗
+									</a>
+								)}
+								{project.data.repoUrl && (
+									<a
+										href={project.data.repoUrl}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="editorial-link text-xs font-mono text-[var(--ink-muted)]"
+									>
+										GitHub ↗
+									</a>
+								)}
+							</div>
+						</div>
+					</div>
+				</article>
+			))}
+		</div>
+	</div>
+</BaseLayout>

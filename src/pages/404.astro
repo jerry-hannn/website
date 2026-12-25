@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Not Found" description="Page not found on jerryhan.co.">
+	<section class="container-editorial py-24 sm:py-32">
+		<div class="max-w-lg space-y-5">
+			<p class="eyebrow">404</p>
+			<h1 class="display-title">Page not found.</h1>
+			<p class="text-base leading-relaxed text-[var(--ink-secondary)]">
+				Nothing lives at this URL. Head back home or hit <kbd class="kbd-hint">⌘K</kbd> to jump somewhere
+				else.
+			</p>
+			<div class="flex flex-wrap items-center gap-4 pt-2">
+				<a
+					href="/"
+					class="inline-flex items-center gap-2 rounded-lg bg-[var(--ink-primary)] px-4 py-2.5 text-sm font-medium text-[var(--bg-canvas)] hover:opacity-90 transition-opacity"
+				>
+					<span>← Back home</span>
+				</a>
+				<a href="/projects" class="editorial-link text-sm text-[var(--ink-secondary)]">
+					Projects
+				</a>
+			</div>
+		</div>
+	</section>
+</BaseLayout>

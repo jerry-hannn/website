@@ -1,0 +1,163 @@
+---
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+
+import { ClientRouter } from 'astro:transitions';
+import { getCollection } from 'astro:content';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CommandPalette from '../components/CommandPalette';
+import { SITE } from '../data/site';
+
+interface Props {
+	title: string;
+	description?: string;
+	ogImage?: string;
+	ogType?: 'website' | 'article';
+	includePersonSchema?: boolean;
+}
+
+const {
+	title,
+	description = SITE.description,
+	ogImage = '/og/home.png',
+	ogType = 'website',
+	includePersonSchema = false,
+} = Astro.props;
+
+const fullTitle = title === SITE.name ? `${SITE.name} — ${SITE.role}` : `${title} | ${SITE.name}`;
+const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString();
+const ogImageUrl = new URL(ogImage, SITE.url).toString();
+
+const [allProjects, allWriting] = await Promise.all([
+	getCollection('projects'),
+	getCollection('writing'),
+]);
+
+const publishedWriting = allWriting.filter((entry) => !entry.data.draft);
+const hasWriting = publishedWriting.length > 0;
+
+const paletteProjects = allProjects
+	.sort((a, b) => a.data.order - b.data.order)
+	.map((p) => ({
+		slug: p.id,
+		title: p.data.title,
+		shortTitle: p.data.shortTitle,
+		category: p.data.category,
+	}));
+
+const personJsonLd = includePersonSchema
+	? JSON.stringify({
+			'@context': 'https://schema.org',
+			'@type': 'Person',
+			name: SITE.name,
+			url: SITE.url,
+			email: `mailto:${SITE.email}`,
+			jobTitle: SITE.role,
+			worksFor: {
+				'@type': 'Organization',
+				name: SITE.company,
+			},
+			alumniOf: {
+				'@type': 'CollegeOrUniversity',
+				name: 'Northwestern University',
+			},
+			homeLocation: {
+				'@type': 'Place',
+				name: SITE.location,
+			},
+			sameAs: [SITE.links.github, SITE.links.linkedin, SITE.links.dkex],
+		})
+	: null;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="light dark" />
+		<script is:inline>
+			(function () {
+				function applyStoredScheme() {
+					try {
+						var stored = localStorage.getItem('color-scheme');
+						var meta = document.querySelector('meta[name="color-scheme"]');
+						if (meta) {
+							meta.content = stored === 'light' || stored === 'dark' ? stored : 'light dark';
+						}
+					} catch (e) {}
+				}
+				applyStoredScheme();
+				document.addEventListener('astro:after-swap', applyStoredScheme);
+			})();
+		</script>
+
+		<title>{fullTitle}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalUrl} />
+
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		{hasWriting && (
+			<link
+				rel="alternate"
+				type="application/rss+xml"
+				title={`${SITE.name} — Writing`}
+				href="/rss.xml"
+			/>
+		)}
+
+		<!-- Open Graph / Social -->
+		<meta property="og:type" content={ogType} />
+		<meta property="og:site_name" content={SITE.name} />
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={fullTitle} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImageUrl} />
+
+		{personJsonLd && <script type="application/ld+json" set:html={personJsonLd} />}
+
+		<ClientRouter />
+	</head>
+	<body>
+		<div class="washi-grain" aria-hidden="true"></div>
+		<a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+		<Header currentPath={Astro.url.pathname} hasWriting={hasWriting} />
+
+		<main id="main-content" class="flex-1">
+			<slot />
+		</main>
+
+		<Footer />
+
+		<CommandPalette
+			email={SITE.email}
+			githubUrl={SITE.links.github}
+			linkedinUrl={SITE.links.linkedin}
+			dkexUrl={SITE.links.dkex}
+			hasWriting={hasWriting}
+			projects={paletteProjects}
+			client:idle
+		/>
+
+		{SITE.cfBeaconToken && (
+			<script
+				defer
+				src="https://static.cloudflareinsights.com/beacon.min.js"
+				data-cf-beacon={JSON.stringify({ token: SITE.cfBeaconToken })}
+			/>
+		)}
+	</body>
+</html>

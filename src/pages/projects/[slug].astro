@@ -1,0 +1,199 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectVisual from '../../components/ProjectVisual.astro';
+import DkStatusBadge from '../../components/DkStatusBadge';
+
+export async function getStaticPaths() {
+	const projects = (await getCollection('projects')).sort(
+		(a, b) => a.data.order - b.data.order,
+	);
+
+	return projects.map((project, index) => ({
+		params: { slug: project.id },
+		props: {
+			project,
+			prevProject: index > 0 ? projects[index - 1] : null,
+			nextProject: index < projects.length - 1 ? projects[index + 1] : null,
+		},
+	}));
+}
+
+const { project, prevProject, nextProject } = Astro.props;
+const { Content } = await render(project);
+---
+
+<BaseLayout
+	title={project.data.title}
+	description={project.data.tagline}
+	ogImage={`/og/projects-${project.id}.png`}
+	ogType="article"
+>
+	<article class="container-editorial py-12 sm:py-18">
+		<!-- Breadcrumb -->
+		<nav aria-label="Breadcrumb" class="mb-8">
+			<a
+				href="/projects"
+				class="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors py-1"
+			>
+				<span aria-hidden="true">←</span>
+				<span>Back to Projects</span>
+			</a>
+		</nav>
+
+		<!-- Case Study Header -->
+		<header class="max-w-3xl space-y-5">
+			<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-[var(--ink-muted)]">
+				<span>{project.data.year}</span>
+				<span aria-hidden="true">·</span>
+				<span>{project.data.category}</span>
+				<span aria-hidden="true">·</span>
+				<span>{project.data.role}</span>
+				<span aria-hidden="true">·</span>
+				<span class={project.data.status === 'Live' ? 'text-[var(--accent)] font-medium' : ''}>
+					{project.data.status}
+				</span>
+			</div>
+
+			<h1 transition:name={`project-title-${project.id}`} class="display-title">
+				{project.data.title}
+			</h1>
+
+			<p class="text-lg leading-relaxed text-[var(--ink-secondary)] max-w-[60ch]">
+				{project.data.tagline}
+			</p>
+
+			<div class="flex flex-wrap items-center gap-3 pt-1">
+				{project.data.liveUrl && (
+					<a
+						href={project.data.liveUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex items-center gap-2 rounded-lg bg-[var(--ink-primary)] px-4 py-2 text-sm font-medium text-[var(--bg-canvas)] hover:opacity-90 transition-opacity min-h-[40px]"
+					>
+						<span>{project.data.liveLabel ?? 'Launch Live App'}</span>
+						<span aria-hidden="true">↗</span>
+					</a>
+				)}
+				{project.data.repoUrl && (
+					<a
+						href={project.data.repoUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-4 py-2 text-sm font-medium text-[var(--ink-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors min-h-[40px]"
+					>
+						<span>View Source on GitHub</span>
+						<span aria-hidden="true">↗</span>
+					</a>
+				)}
+			</div>
+		</header>
+
+		<!-- Live Status Banner for DKeX -->
+		{project.data.hasLiveStatus && (
+			<div class="mt-8">
+				<DkStatusBadge variant="card" client:load />
+			</div>
+		)}
+
+		<!-- Bespoke Architecture / UI Visual -->
+		<div transition:name={`project-visual-${project.id}`} class="mt-10">
+			<ProjectVisual
+				kind={project.data.visualKind}
+				screenshot={project.data.screenshot}
+				screenshotAlt={project.data.screenshotAlt}
+				title={project.data.title}
+			/>
+		</div>
+
+		<!-- Metrics & Stack Metadata Grid -->
+		<section
+			aria-label="Project specifications"
+			class="mt-10 grid gap-6 border-y border-[var(--border-subtle)] py-8 sm:grid-cols-2 lg:grid-cols-4"
+		>
+			{project.data.metrics.map((metric) => (
+				<div class="space-y-1">
+					<p class="eyebrow">{metric.label}</p>
+					<p class="text-sm font-medium text-[var(--ink-primary)]">{metric.value}</p>
+				</div>
+			))}
+		</section>
+
+		<!-- Key Highlights + MDX Body -->
+		<div class="mt-12 grid gap-12 lg:grid-cols-12">
+			<div class="lg:col-span-8 prose-japandi">
+				<Content />
+			</div>
+
+			<aside class="lg:col-span-4 space-y-8">
+				{project.data.highlights.length > 0 && (
+					<div class="surface-card p-5 space-y-3.5">
+						<h2 class="eyebrow font-normal">Summary</h2>
+						<ul class="space-y-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] list-disc pl-4 marker:text-[var(--accent)]">
+							{project.data.highlights.map((point) => (
+								<li>{point}</li>
+							))}
+						</ul>
+					</div>
+				)}
+
+				<div class="surface-card p-5 space-y-3.5">
+					<h2 class="eyebrow font-normal">Stack</h2>
+					<ul class="flex flex-wrap gap-1.5">
+						{project.data.stack.map((tech) => (
+							<li class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 font-mono text-xs text-[var(--ink-secondary)]">
+								{tech}
+							</li>
+						))}
+					</ul>
+				</div>
+
+				{project.data.hasLiveStatus && (
+					<div class="surface-card p-5 space-y-2.5">
+						<h2 class="eyebrow font-normal">In the Lab</h2>
+						<p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+							There’s a small browser-only EV &amp; Kelly sizing calculator in /lab using the same binary
+							contract math.
+						</p>
+						<a href="/lab#kelly-lab" class="editorial-link inline-block text-sm font-medium pt-1">
+							Try it in /lab →
+						</a>
+					</div>
+				)}
+			</aside>
+		</div>
+
+		<!-- Prev / Next Navigation -->
+		<nav
+			aria-label="More projects"
+			class="mt-16 grid gap-4 border-t border-[var(--border-subtle)] pt-8 sm:grid-cols-2"
+		>
+			<div>
+				{prevProject && (
+					<a
+						href={`/projects/${prevProject.id}`}
+						class="surface-card surface-card-interactive block p-4 space-y-1"
+					>
+						<span class="eyebrow">← Previous</span>
+						<span class="block font-serif text-lg text-[var(--ink-primary)]">
+							{prevProject.data.title}
+						</span>
+					</a>
+				)}
+			</div>
+			<div class="sm:text-right">
+				{nextProject && (
+					<a
+						href={`/projects/${nextProject.id}`}
+						class="surface-card surface-card-interactive block p-4 space-y-1"
+					>
+						<span class="eyebrow">Next →</span>
+						<span class="block font-serif text-lg text-[var(--ink-primary)]">
+							{nextProject.data.title}
+						</span>
+					</a>
+				)}
+			</div>
+		</nav>
+	</article>
+</BaseLayout>

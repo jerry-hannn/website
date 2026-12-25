@@ -1,0 +1,302 @@
+---
+interface Props {
+	kind: 'dkex' | 'duet' | 'taxcalc' | 'catan';
+	screenshot?: string;
+	screenshotAlt?: string;
+	title: string;
+	class?: string;
+}
+
+const { kind, screenshot, screenshotAlt, title, class: className = '' } = Astro.props;
+---
+
+{screenshot ? (
+	<div
+		class={`relative overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] aspect-[16/10] ${className}`}
+	>
+		<img
+			src={screenshot}
+			alt={screenshotAlt ?? `${title} preview`}
+			width="1200"
+			height="750"
+			loading="lazy"
+			class="h-full w-full object-cover"
+		/>
+	</div>
+) : (
+	<div
+		class={`relative overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] aspect-[16/10] ${className}`}
+		aria-hidden="true"
+	>
+		{kind === 'dkex' && (
+			<svg viewBox="0 0 640 400" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+				{/* Quiet calibration frame */}
+				<rect x="34" y="34" width="572" height="332" rx="12" fill="var(--bg-surface-elevated)" stroke="var(--border-subtle)" stroke-width="1.2" />
+
+				{/* Top editorial header bar */}
+				<line x1="34" y1="74" x2="606" y2="74" stroke="var(--border-subtle)" stroke-width="1" />
+				<circle cx="56" cy="54" r="4" fill="var(--accent)" />
+				<text x="68" y="58" fill="var(--ink-secondary)" font-family="var(--font-mono)" font-size="11" letter-spacing="0.06em">
+					DKEX · CALIBRATION &amp; TUNNEL TOPOLOGY
+				</text>
+				<text x="586" y="58" text-anchor="end" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10.5">
+					dk.jerryhan.co
+				</text>
+
+				{/* Left pane: Walk-forward calibration plot */}
+				<rect x="58" y="98" width="268" height="242" rx="8" fill="var(--bg-canvas)" stroke="var(--border-subtle)" stroke-width="1" />
+				<text x="74" y="121" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5" letter-spacing="0.06em">
+					WALK-FORWARD RELIABILITY
+				</text>
+
+				{/* Plot axes */}
+				<line x1="86" y1="306" x2="302" y2="306" stroke="var(--border-strong)" stroke-width="1" />
+				<line x1="86" y1="142" x2="86" y2="306" stroke="var(--border-strong)" stroke-width="1" />
+
+				{/* Horizontal subtle guide hairlines */}
+				<line x1="86" y1="265" x2="302" y2="265" stroke="var(--border-subtle)" stroke-width="0.75" stroke-dasharray="3 4" />
+				<line x1="86" y1="224" x2="302" y2="224" stroke="var(--border-subtle)" stroke-width="0.75" stroke-dasharray="3 4" />
+				<line x1="86" y1="183" x2="302" y2="183" stroke="var(--border-subtle)" stroke-width="0.75" stroke-dasharray="3 4" />
+
+				{/* Perfect calibration diagonal */}
+				<line x1="86" y1="306" x2="296" y2="146" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="4 4" />
+
+				{/* Calibrated model curve */}
+				<path
+					d="M 88 303 C 128 274, 152 252, 192 222 C 232 192, 260 172, 294 148"
+					stroke="var(--accent)"
+					stroke-width="2.2"
+					stroke-linecap="round"
+				/>
+
+				{/* Soft uncertainty band */}
+				<path
+					d="M 88 296 C 128 266, 152 244, 192 214 C 232 184, 260 165, 294 141 L 294 155 C 260 180, 232 200, 192 230 C 152 260, 128 282, 88 310 Z"
+					fill="var(--accent)"
+					fill-opacity="0.11"
+				/>
+
+				{/* Empirical bin markers */}
+				<circle cx="118" cy="280" r="3.2" fill="var(--bg-surface-elevated)" stroke="var(--accent)" stroke-width="1.8" />
+				<circle cx="156" cy="250" r="3.2" fill="var(--bg-surface-elevated)" stroke="var(--accent)" stroke-width="1.8" />
+				<circle cx="194" cy="222" r="3.2" fill="var(--bg-surface-elevated)" stroke="var(--accent)" stroke-width="1.8" />
+				<circle cx="236" cy="190" r="3.2" fill="var(--bg-surface-elevated)" stroke="var(--accent)" stroke-width="1.8" />
+				<circle cx="274" cy="162" r="3.2" fill="var(--bg-surface-elevated)" stroke="var(--accent)" stroke-width="1.8" />
+
+				<text x="86" y="324" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9">0.0</text>
+				<text x="184" y="324" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9">P(model)</text>
+				<text x="286" y="324" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9">1.0</text>
+
+				{/* Right pane: Architecture nodes */}
+				<rect x="348" y="98" width="234" height="62" rx="8" fill="var(--bg-canvas)" stroke="var(--border-subtle)" stroke-width="1" />
+				<text x="364" y="121" fill="var(--ink-primary)" font-family="var(--font-sans)" font-size="12" font-weight="500">NFL &amp; NBA Market Feeds</text>
+				<text x="364" y="141" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">Pre-game · Live in-play · Props</text>
+
+				<line x1="465" y1="160" x2="465" y2="184" stroke="var(--border-strong)" stroke-width="1.2" />
+				<circle cx="465" cy="172" r="2.5" fill="var(--accent)" />
+
+				<rect x="348" y="184" width="234" height="66" rx="8" fill="var(--bg-canvas)" stroke="var(--accent)" stroke-opacity="0.5" stroke-width="1.2" />
+				<text x="364" y="208" fill="var(--ink-primary)" font-family="var(--font-sans)" font-size="12" font-weight="500">FastAPI Valuation Engine</text>
+				<text x="364" y="229" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">OCI VM :8000 · SQLite CLV Ledger</text>
+
+				<line x1="465" y1="250" x2="465" y2="274" stroke="var(--border-strong)" stroke-width="1.2" />
+				<circle cx="465" cy="262" r="2.5" fill="var(--cedar)" />
+
+				<rect x="348" y="274" width="234" height="66" rx="8" fill="var(--bg-canvas)" stroke="var(--border-subtle)" stroke-width="1" />
+				<text x="364" y="298" fill="var(--ink-primary)" font-family="var(--font-sans)" font-size="12" font-weight="500">Cloudflare Tunnel Edge</text>
+				<text x="364" y="319" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">Zero open ports · /healthz probe</text>
+			</svg>
+		)}
+
+		{kind === 'duet' && (
+			<svg viewBox="0 0 640 400" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+				{/* Architectural iPhone outline on left */}
+				<rect x="66" y="30" width="214" height="340" rx="30" fill="var(--bg-surface-elevated)" stroke="var(--border-strong)" stroke-width="1.4" />
+				<rect x="142" y="44" width="62" height="10" rx="5" fill="var(--bg-subtle)" />
+
+				{/* Lens segmented switcher */}
+				<rect x="86" y="70" width="174" height="28" rx="8" fill="var(--bg-subtle)" />
+				<rect x="90" y="74" width="56" height="20" rx="6" fill="var(--bg-surface-elevated)" stroke="var(--border-subtle)" stroke-width="0.8" />
+				<text x="118" y="87" text-anchor="middle" fill="var(--ink-primary)" font-family="var(--font-sans)" font-size="9.5" font-weight="500">Ours</text>
+				<text x="174" y="87" text-anchor="middle" fill="var(--ink-muted)" font-family="var(--font-sans)" font-size="9.5">Alex</text>
+				<text x="228" y="87" text-anchor="middle" fill="var(--ink-muted)" font-family="var(--font-sans)" font-size="9.5">Maya</text>
+
+				{/* Spending pace card inside device */}
+				<rect x="86" y="110" width="174" height="118" rx="12" fill="var(--bg-canvas)" stroke="var(--border-subtle)" stroke-width="1" />
+				<text x="98" y="129" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="8.5" letter-spacing="0.06em">SPENDING PACE</text>
+				<text x="98" y="149" fill="var(--ink-primary)" font-family="var(--font-serif)" font-size="18">$3,420</text>
+				<text x="164" y="148" fill="var(--accent)" font-family="var(--font-mono)" font-size="9">−6% pace</text>
+
+				{/* Pace curve + ideal baseline */}
+				<line x1="98" y1="210" x2="248" y2="168" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="3 3" />
+				<path d="M 98 212 Q 134 202, 166 194 T 212 184" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" />
+				<line x1="212" y1="164" x2="212" y2="214" stroke="var(--cedar)" stroke-width="1" stroke-dasharray="2 2" />
+				<circle cx="212" cy="184" r="3.5" fill="var(--accent)" />
+
+				{/* Running tab card */}
+				<rect x="86" y="240" width="174" height="54" rx="12" fill="var(--bg-canvas)" stroke="var(--border-subtle)" stroke-width="1" />
+				<text x="98" y="259" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="8.5">RUNNING TAB</text>
+				<text x="98" y="280" fill="var(--ink-primary)" font-family="var(--font-sans)" font-size="12" font-weight="500">All Square</text>
+				<circle cx="242" cy="267" r="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
+
+				{/* Split ratio bar inside device */}
+				<rect x="86" y="306" width="174" height="44" rx="10" fill="var(--bg-canvas)" stroke="var(--border-subtle)" stroke-width="1" />
+				<text x="98" y="322" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="8">FAIR SPLIT · INCOME WEIGHTED</text>
+				<rect x="98" y="331" width="88" height="7" rx="3.5" fill="var(--accent)" />
+				<rect x="190" y="331" width="58" height="7" rx="3.5" fill="var(--cedar)" />
+
+				{/* Right side: Split Engine & SwiftUI Module schematic */}
+				<text x="326" y="76" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10.5" letter-spacing="0.08em">
+					DUETCORE · 8 SPLIT MODES
+				</text>
+
+				<g font-family="var(--font-sans)" font-size="11.5">
+					<rect x="326" y="96" width="124" height="46" rx="8" fill="var(--bg-surface-elevated)" stroke="var(--border-subtle)" />
+					<text x="340" y="117" fill="var(--ink-primary)" font-weight="500">50 / 50 Even</text>
+					<text x="340" y="132" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9">Penny-accurate</text>
+
+					<rect x="462" y="96" width="124" height="46" rx="8" fill="var(--bg-surface-elevated)" stroke="var(--accent)" stroke-opacity="0.55" />
+					<text x="476" y="117" fill="var(--ink-primary)" font-weight="500">Fair Split</text>
+					<text x="476" y="132" fill="var(--accent)" font-family="var(--font-mono)" font-size="9">58% / 42% ratio</text>
+
+					<rect x="326" y="154" width="124" height="46" rx="8" fill="var(--bg-surface-elevated)" stroke="var(--border-subtle)" />
+					<text x="340" y="175" fill="var(--ink-primary)" font-weight="500">Itemized Receipt</text>
+					<text x="340" y="190" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9">Auto tax &amp; tip</text>
+
+					<rect x="462" y="154" width="124" height="46" rx="8" fill="var(--bg-surface-elevated)" stroke="var(--border-subtle)" />
+					<text x="476" y="175" fill="var(--ink-primary)" font-weight="500">My Treat · IOU</text>
+					<text x="476" y="190" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9">$0 debt / 100%</text>
+				</g>
+
+				{/* Architecture boundary */}
+				<rect x="326" y="226" width="260" height="124" rx="10" fill="var(--bg-surface-elevated)" stroke="var(--border-subtle)" />
+				<text x="344" y="250" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5" letter-spacing="0.06em">
+					SWIFT PACKAGE ARCHITECTURE
+				</text>
+				<line x1="344" y1="262" x2="568" y2="262" stroke="var(--border-subtle)" />
+				<text x="344" y="284" fill="var(--ink-primary)" font-family="var(--font-mono)" font-size="10.5">DuetApp</text>
+				<text x="418" y="284" fill="var(--ink-muted)" font-family="var(--font-sans)" font-size="10.5">SwiftUI · Swift Charts · @Observable</text>
+				<text x="344" y="308" fill="var(--ink-primary)" font-family="var(--font-mono)" font-size="10.5">DuetCore</text>
+				<text x="418" y="308" fill="var(--ink-muted)" font-family="var(--font-sans)" font-size="10.5">SplitEngine · BudgetEngine · XCTest</text>
+				<text x="344" y="332" fill="var(--accent)" font-family="var(--font-mono)" font-size="10.5">Sync</text>
+				<text x="418" y="332" fill="var(--ink-muted)" font-family="var(--font-sans)" font-size="10.5">Plaid-ready BankSyncProvider protocol</text>
+			</svg>
+		)}
+
+		{kind === 'taxcalc' && (
+			<svg viewBox="0 0 640 400" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+				<rect x="34" y="34" width="572" height="332" rx="12" fill="var(--bg-surface-elevated)" stroke="var(--border-subtle)" stroke-width="1.2" />
+				<line x1="34" y1="74" x2="606" y2="74" stroke="var(--border-subtle)" />
+				<text x="56" y="58" fill="var(--ink-secondary)" font-family="var(--font-mono)" font-size="11" letter-spacing="0.06em">
+					TECH COMPENSATION · MARGINAL TAX DECOMPOSITION
+				</text>
+				<rect x="484" y="44" width="102" height="20" rx="5" fill="var(--accent-soft)" />
+				<text x="535" y="57.5" text-anchor="middle" fill="var(--accent)" font-family="var(--font-mono)" font-size="9.5">
+					LIVE RSU TICKER
+				</text>
+
+				{/* Gross compensation stack */}
+				<text x="64" y="106" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5" letter-spacing="0.06em">
+					TOTAL COMPENSATION INPUTS
+				</text>
+				<rect x="64" y="118" width="236" height="22" rx="5" fill="var(--ink-primary)" fill-opacity="0.88" />
+				<rect x="306" y="118" width="176" height="22" rx="5" fill="var(--accent)" />
+				<rect x="488" y="118" width="88" height="22" rx="5" fill="var(--cedar)" />
+
+				<text x="64" y="156" fill="var(--ink-secondary)" font-family="var(--font-mono)" font-size="9.5">Base Salary</text>
+				<text x="306" y="156" fill="var(--accent)" font-family="var(--font-mono)" font-size="9.5">RSU Vesting</text>
+				<text x="488" y="156" fill="var(--cedar)" font-family="var(--font-mono)" font-size="9.5">Bonus</text>
+
+				{/* Waterfall breakdown rows */}
+				<line x1="64" y1="180" x2="576" y2="180" stroke="var(--border-subtle)" />
+
+				<text x="64" y="210" fill="var(--ink-secondary)" font-family="var(--font-sans)" font-size="12">Federal Income</text>
+				<rect x="200" y="198" width="174" height="14" rx="4" fill="var(--bg-subtle)" />
+				<rect x="200" y="198" width="112" height="14" rx="4" fill="var(--ink-muted)" fill-opacity="0.55" />
+				<text x="576" y="210" text-anchor="end" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="11">Progressive brackets</text>
+
+				<text x="64" y="244" fill="var(--ink-secondary)" font-family="var(--font-sans)" font-size="12">State &amp; Local</text>
+				<rect x="200" y="232" width="174" height="14" rx="4" fill="var(--bg-subtle)" />
+				<rect x="200" y="232" width="54" height="14" rx="4" fill="var(--cedar)" fill-opacity="0.7" />
+				<text x="576" y="244" text-anchor="end" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="11">CA / NY / WA / IL</text>
+
+				<text x="64" y="278" fill="var(--ink-secondary)" font-family="var(--font-sans)" font-size="12">FICA &amp; Medicare</text>
+				<rect x="200" y="266" width="174" height="14" rx="4" fill="var(--bg-subtle)" />
+				<rect x="200" y="266" width="34" height="14" rx="4" fill="var(--border-strong)" />
+				<text x="576" y="278" text-anchor="end" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="11">SS cap + Add’l Med</text>
+
+				<line x1="64" y1="302" x2="576" y2="302" stroke="var(--border-subtle)" />
+
+				{/* Net take-home summary */}
+				<text x="64" y="334" fill="var(--ink-primary)" font-family="var(--font-serif)" font-size="20">Net Take-Home</text>
+				<rect x="200" y="320" width="234" height="16" rx="4" fill="var(--accent)" />
+				<text x="576" y="333" text-anchor="end" fill="var(--accent)" font-family="var(--font-mono)" font-size="11.5" font-weight="500">
+					Annual · Monthly · Biweekly
+				</text>
+			</svg>
+		)}
+
+		{kind === 'catan' && (
+			<svg viewBox="0 0 640 400" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+				{/* Subtle board pedestal */}
+				<rect x="34" y="34" width="572" height="332" rx="12" fill="var(--bg-surface-elevated)" stroke="var(--border-subtle)" stroke-width="1.2" />
+
+				{/* Geometric 19-hex Catan island centered around (235, 200), radius = 28 */}
+				<g transform="translate(225 200)" stroke="var(--border-strong)" stroke-width="1.2">
+					{/* Row -2 (3 hexes) */}
+					<polygon points="-49,-112 -24.5,-98 -24.5,-70 -49,-56 -73.5,-70 -73.5,-98" fill="var(--accent-soft)" />
+					<polygon points="0,-112 24.5,-98 24.5,-70 0,-56 -24.5,-70 -24.5,-98" fill="var(--bg-subtle)" />
+					<polygon points="49,-112 73.5,-98 73.5,-70 49,-56 24.5,-70 24.5,-98" fill="var(--cedar-soft)" />
+
+					{/* Row -1 (4 hexes) */}
+					<polygon points="-73.5,-70 -49,-56 -49,-28 -73.5,-14 -98,-28 -98,-56" fill="var(--bg-canvas)" />
+					<polygon points="-24.5,-70 0,-56 0,-28 -24.5,-14 -49,-28 -49,-56" fill="var(--cedar-soft)" />
+					<polygon points="24.5,-70 49,-56 49,-28 24.5,-14 0,-28 0,-56" fill="var(--accent-soft)" />
+					<polygon points="73.5,-70 98,-56 98,-28 73.5,-14 49,-28 49,-56" fill="var(--bg-canvas)" />
+
+					{/* Row 0 (5 hexes) */}
+					<polygon points="-98,-28 -73.5,-14 -73.5,14 -98,28 -122.5,14 -122.5,-14" fill="var(--accent-soft)" />
+					<polygon points="-49,-28 -24.5,-14 -24.5,14 -49,28 -73.5,14 -73.5,-14" fill="var(--bg-subtle)" />
+					<polygon points="0,-28 24.5,-14 24.5,14 0,28 -24.5,14 -24.5,-14" fill="var(--bg-surface)" stroke="var(--cedar)" stroke-width="1.5" />
+					<polygon points="49,-28 73.5,-14 73.5,14 49,28 24.5,14 24.5,-14" fill="var(--bg-canvas)" />
+					<polygon points="98,-28 122.5,-14 122.5,14 98,28 73.5,14 73.5,-14" fill="var(--cedar-soft)" />
+
+					{/* Row +1 (4 hexes) */}
+					<polygon points="-73.5,14 -49,28 -49,56 -73.5,70 -98,56 -98,28" fill="var(--cedar-soft)" />
+					<polygon points="-24.5,14 0,28 0,56 -24.5,70 -49,56 -49,28" fill="var(--accent-soft)" />
+					<polygon points="24.5,14 49,28 49,56 24.5,70 0,56 0,28" fill="var(--bg-subtle)" />
+					<polygon points="73.5,14 98,28 98,56 73.5,70 49,56 49,28" fill="var(--accent-soft)" />
+
+					{/* Row +2 (3 hexes) */}
+					<polygon points="-49,56 -24.5,70 -24.5,98 -49,112 -73.5,98 -73.5,70" fill="var(--bg-canvas)" />
+					<polygon points="0,56 24.5,70 24.5,98 0,112 -24.5,98 -24.5,70" fill="var(--cedar-soft)" />
+					<polygon points="49,56 73.5,70 73.5,98 49,112 24.5,98 24.5,70" fill="var(--bg-subtle)" />
+
+					{/* Roads & settlements */}
+					<line x1="-24.5" y1="-14" x2="0" y2="-28" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round" />
+					<line x1="0" y1="-28" x2="24.5" y2="-14" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round" />
+					<circle cx="0" cy="-28" r="5" fill="var(--accent)" stroke="var(--bg-surface-elevated)" stroke-width="1.5" />
+
+					<line x1="24.5" y1="14" x2="49" y2="28" stroke="var(--cedar)" stroke-width="3.2" stroke-linecap="round" />
+					<circle cx="49" cy="28" r="5" fill="var(--cedar)" stroke="var(--bg-surface-elevated)" stroke-width="1.5" />
+				</g>
+
+				{/* Right column: Realtime state architecture */}
+				<text x="392" y="106" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10" letter-spacing="0.08em">
+					REAL-TIME ENGINE
+				</text>
+				<rect x="392" y="122" width="184" height="58" rx="8" fill="var(--bg-canvas)" stroke="var(--border-subtle)" />
+				<text x="408" y="145" fill="var(--ink-primary)" font-family="var(--font-sans)" font-size="12" font-weight="500">Socket.io Rooms</text>
+				<text x="408" y="164" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5">Turn sync · Trade · Robber</text>
+
+				<rect x="392" y="194" width="184" height="58" rx="8" fill="var(--bg-canvas)" stroke="var(--accent)" stroke-opacity="0.5" />
+				<text x="408" y="217" fill="var(--ink-primary)" font-family="var(--font-sans)" font-size="12" font-weight="500">Unified Express 5</text>
+				<text x="408" y="236" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5">Single-port SPA + WS host</text>
+
+				<rect x="392" y="266" width="184" height="58" rx="8" fill="var(--bg-canvas)" stroke="var(--border-subtle)" />
+				<text x="408" y="289" fill="var(--ink-primary)" font-family="var(--font-sans)" font-size="12" font-weight="500">React 19 Client</text>
+				<text x="408" y="308" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5">Vite 8 · Zero-config join</text>
+			</svg>
+		)}
+	</div>
+)}

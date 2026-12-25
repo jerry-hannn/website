@@ -1,0 +1,38 @@
+---
+title: 'Tech Salary Tax Calculator'
+shortTitle: 'TaxCalc'
+tagline: 'Take-home pay calculator for tech offers — modeling base salary, bonuses, deductions, and RSU grants with live stock quotes.'
+summary: 'Next.js 16, React 19, TypeScript, and Tailwind CSS v4 app with live stock lookups via yahoo-finance2.'
+year: '2026'
+order: 3
+featured: true
+status: 'Shipped'
+category: 'Web App'
+role: 'Creator'
+stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Vitest', 'yahoo-finance2']
+repoUrl: 'https://github.com/jerry-hannn/taxcalc'
+visualKind: 'taxcalc'
+metrics:
+  - label: 'Frontend'
+    value: 'Next.js 16 · React 19'
+  - label: 'Quotes API'
+    value: '/api/stock/[ticker]'
+  - label: 'Styling'
+    value: 'Tailwind v4 · Geist'
+  - label: 'Tests'
+    value: 'Vitest Suite'
+highlights:
+  - 'Models full tech comp packages — base, annual bonus, pre-tax deductions, and vesting RSUs — instead of flat salary only.'
+  - 'Looks up live share prices through /api/stock/[ticker] using yahoo-finance2.'
+  - 'Separates progressive federal, state, and FICA bracket logic from UI components and verifies it with Vitest.'
+---
+
+## Background
+
+Comparing software engineering offers or relocation numbers gets tedious fast when generic tax calculators ignore RSU vesting, bonus withholding, and current stock prices. **TaxCalc** breaks total comp into federal brackets, state tax, FICA caps, and pre-tax deductions in one view.
+
+## Implementation Notes
+
+- **Live RSU Valuation**: A server route (`/api/stock/[ticker]`) queries `yahoo-finance2` so entering a company ticker values granted share counts at current market prices.
+- **Tested Math**: Marginal bracket calculations, standard/itemized deductions, and Social Security / Additional Medicare thresholds live in pure TypeScript modules tested with **Vitest**.
+- **Stack**: Built with Next.js 16, React 19, strict TypeScript, Tailwind CSS v4, and shadcn/ui, using tabular numbers so totals stay steady as you adjust inputs.

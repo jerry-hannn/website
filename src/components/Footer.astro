@@ -1,0 +1,87 @@
+---
+import { SITE } from '../data/site';
+import CopyEmailButton from './CopyEmailButton';
+import DkStatusBadge from './DkStatusBadge';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="mt-auto border-t border-[var(--border-subtle)]">
+	<div class="container-editorial py-10">
+		<div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+			<div class="space-y-2.5">
+				<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[var(--ink-secondary)]">
+					<span class="font-serif text-base text-[var(--ink-primary)]">{SITE.name}</span>
+					<span aria-hidden="true" class="text-[var(--border-strong)]">·</span>
+					<span>{SITE.location}</span>
+					<span aria-hidden="true" class="text-[var(--border-strong)]">·</span>
+					<span
+						id="sf-local-time"
+						data-timezone={SITE.timeZone}
+						class="font-mono text-xs text-[var(--ink-muted)] tabular-nums"
+					>
+						PT
+					</span>
+				</div>
+				<div>
+					<DkStatusBadge variant="dot" client:idle />
+				</div>
+			</div>
+
+			<div class="flex flex-col items-start gap-3 sm:items-end">
+				<div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+					<CopyEmailButton email={SITE.email} client:idle />
+					<a
+						href={SITE.links.github}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="editorial-link text-sm text-[var(--ink-secondary)]"
+					>
+						GitHub
+					</a>
+					<a
+						href={SITE.links.linkedin}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="editorial-link text-sm text-[var(--ink-secondary)]"
+					>
+						LinkedIn
+					</a>
+				</div>
+				<p class="font-mono text-[11px] text-[var(--ink-muted)]">
+					© {currentYear} {SITE.name} · Press <kbd class="kbd-hint">⌘K</kbd> to navigate
+				</p>
+			</div>
+		</div>
+	</div>
+</footer>
+
+<script>
+	let clockInterval: number | undefined;
+
+	function updateLocalTime() {
+		const el = document.getElementById('sf-local-time');
+		if (!el) return;
+		const timeZone = el.dataset.timezone || 'America/Los_Angeles';
+		try {
+			const formatted = new Intl.DateTimeFormat('en-US', {
+				timeZone,
+				hour: 'numeric',
+				minute: '2-digit',
+				timeZoneName: 'short',
+			}).format(new Date());
+			el.textContent = formatted;
+		} catch {
+			el.textContent = 'PT';
+		}
+	}
+
+	function initClock() {
+		updateLocalTime();
+		if (clockInterval !== undefined) window.clearInterval(clockInterval);
+		clockInterval = window.setInterval(updateLocalTime, 30_000);
+	}
+
+	document.addEventListener('astro:page-load', initClock);
+	initClock();
+</script>
