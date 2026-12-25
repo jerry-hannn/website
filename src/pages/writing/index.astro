@@ -31,13 +31,8 @@ function formatDate(date: Date): string {
 		</header>
 
 		{posts.length === 0 ? (
-			<div class="py-16 max-w-xl space-y-3">
-				<p class="font-serif text-xl text-[var(--ink-primary)]">Nothing published yet.</p>
-				<p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-					Posts show up here and in the nav once an MDX file in{' '}
-					<code class="font-mono text-xs">src/content/writing/</code> has{' '}
-					<code class="font-mono text-xs">draft: false</code>.
-				</p>
+			<div class="py-16 max-w-xl">
+				<p class="font-serif text-xl text-[var(--ink-primary)]">Nothing published yet. Check back soon.</p>
 			</div>
 		) : (
 			<ol class="divide-y divide-[var(--border-subtle)]">

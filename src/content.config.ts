@@ -33,6 +33,15 @@ const projects = defineCollection({
 			)
 			.default([]),
 		highlights: z.array(z.string()).default([]),
+		techDetails: z
+			.array(
+				z.object({
+					heading: z.string(),
+					body: z.string().optional(),
+					items: z.array(z.string()).default([]),
+				}),
+			)
+			.default([]),
 	}),
 });
 

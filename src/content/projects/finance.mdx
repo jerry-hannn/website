@@ -1,8 +1,8 @@
 ---
 title: 'Duet — Couples Finance for iOS'
 shortTitle: 'Duet'
-tagline: 'Native SwiftUI finance app for couples combining spending-pace budgets with an 8-mode expense-splitting engine.'
-summary: 'iOS 17+ SwiftUI app backed by a cross-platform Swift Package core engine, Swift Charts, and a Plaid-ready sync boundary.'
+tagline: 'Native iOS finance app for couples that keeps shared budgets and expense splitting in one place.'
+summary: 'iOS app for couples combining shared budgets, net-worth tracking, and flexible expense splitting.'
 year: '2026'
 order: 2
 featured: true
@@ -23,27 +23,24 @@ metrics:
     value: 'Plaid Protocol Ready'
 highlights:
   - 'Puts shared budgets, net-worth tracking, and partner expense splitting in one native app instead of juggling Splitwise and spreadsheets.'
-  - 'Includes 8 split modes: 50/50, income-proportional Fair Split, itemized receipt splitting with prorated tax/tip, My Treat, and solo entries.'
-  - 'Keeps all splitting and analytics math inside a pure Swift Package (DuetCore) that runs XCTest on both macOS and Linux.'
+  - 'Supports 8 split modes including 50/50, income-proportional Fair Split, itemized receipt splitting with prorated tax and tip, My Treat, and solo entries.'
+  - 'Includes a swipe-to-review inbox and a 5-slide monthly Money Date recap for checking in together.'
+techDetails:
+  - heading: 'Expense Splitting Engine'
+    body: 'Every shared expense goes through SplitEngine in DuetCore using penny-accurate integer rounding so balances never drift by a cent:'
+    items:
+      - '50/50 Even and Fair Split (Income-Proportional) for rent and recurring bills weighted by each partner’s monthly take-home ratio.'
+      - 'Custom Percentage Slider and Exact Dollar Amounts for one-off splits.'
+      - 'Itemized Receipt Splitter for grocery runs or dinners — tag each line item (50/50, Fair, Partner A, or Partner B) and Duet prorates tax and tip automatically.'
+      - 'My Treat, 100% For You (IOU), and Just Me (Solo) so gifts stay $0-debt and personal spending stays private.'
+  - heading: 'Architecture & Bank Sync'
+    body: 'Split into two pieces so core math stays easy to test without booting an iOS simulator:'
+    items:
+      - 'DuetCore (Swift Package): Models (CoupleProfile, Transaction, Settlement, Budget, MoneyDateReport) and engines (SplitEngine, FinanceAnalyticsEngine, RulesEngine, MoneyDateEngine) tested with swift test / XCTest on both macOS and Linux.'
+      - 'DuetApp (SwiftUI): Built on @Observable and Swift Charts (SectorMark portfolio donuts, spending pace curves with a today marker).'
+      - 'BankSyncProvider Protocol: Ships with an offline demo provider so every screen works immediately in Xcode, while keeping a clean drop-in boundary for Plaid Link + /transactions/sync.'
 ---
 
-## Why I Built It
+Splitting rent and groceries in Splitwise while tracking monthly budgets in a separate finance app always gets out of sync. **Duet** puts both in one native iOS app with a simple toggle to switch between shared, partner, and personal views over the same transactions.
 
-Splitting rent and groceries in Splitwise while tracking monthly budgets in a separate finance app always gets out of sync. **Duet** puts both in one iOS app with an `Ours / Partner A / Partner B` toggle over the same underlying transactions.
-
-## Expense Splitting
-
-Every shared expense goes through `SplitEngine` in `DuetCore` using penny-accurate integer rounding so balances never drift by a cent:
-
-- **50/50 Even** and **Fair Split (Income-Proportional)** for rent and recurring bills weighted by each partner’s monthly take-home ratio.
-- **Custom Percentage Slider** and **Exact Dollar Amounts** for one-off splits.
-- **Itemized Receipt Splitter** for grocery runs or dinners — tag each line item (`50/50`, `Fair`, `Partner A`, or `Partner B`) and Duet prorates tax and tip automatically.
-- **My Treat**, **100% For You (IOU)**, and **Just Me (Solo)** so gifts stay $0-debt and personal spending stays private.
-
-## Architecture
-
-The repo is split into two pieces so core math stays easy to test without booting an iOS simulator:
-
-- **`DuetCore` (Swift Package)**: Models (`CoupleProfile`, `Transaction`, `Settlement`, `Budget`, `MoneyDateReport`) and engines (`SplitEngine`, `FinanceAnalyticsEngine`, `RulesEngine`, `MoneyDateEngine`) tested with `swift test`.
-- **`DuetApp` (SwiftUI)**: Built on `@Observable` and Swift Charts (`SectorMark` portfolio donuts, spending pace curves with a today marker), plus a swipe-to-review inbox and a 5-slide monthly **Money Date** recap.
-- **`BankSyncProvider` Protocol**: Ships with an offline demo provider so every screen works immediately in Xcode, while keeping a clean drop-in boundary for Plaid Link + `/transactions/sync`.
+It handles everyday splits — from 50/50 and income-proportional bills to itemized grocery receipts with prorated tax and tip — alongside spending-pace budgets, net-worth charts, and a monthly **Money Date** recap to review how the month went together.

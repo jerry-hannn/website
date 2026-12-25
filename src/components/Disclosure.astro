@@ -1,0 +1,24 @@
+---
+interface Props {
+	label: string;
+	hint?: string;
+	open?: boolean;
+	variant?: 'panel' | 'inline';
+	class?: string;
+}
+
+const { label, hint, open = false, variant = 'panel', class: className = '' } = Astro.props;
+---
+
+<details
+	class:list={[variant === 'inline' ? 'disclosure-inline' : 'disclosure-panel', className]}
+	open={open}
+>
+	<summary class="disclosure-summary">
+		<span class="disclosure-label">{label}</span>
+		{hint && <span class="disclosure-hint">{hint}</span>}
+	</summary>
+	<div class="disclosure-body">
+		<slot />
+	</div>
+</details>

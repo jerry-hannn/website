@@ -19,11 +19,15 @@ function isActive(href: string, path: string): boolean {
 }
 ---
 
-<header class="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[color-mix(in_oklab,var(--bg-canvas)_88%,transparent)] backdrop-blur-md">
+<header
+	transition:name="site-header"
+	transition:animate="none"
+	class="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[color-mix(in_oklab,var(--bg-canvas)_88%,transparent)] backdrop-blur-md"
+>
 	<div class="container-editorial flex h-16 items-center justify-between gap-4">
 		<a
 			href="/"
-			class="group inline-flex items-center gap-2.5 text-[var(--ink-primary)] no-underline min-h-[40px]"
+			class="group inline-flex items-center gap-2.5 text-[var(--ink-primary)] no-underline min-h-[40px] transition-colors duration-200 active:scale-[0.98]"
 		>
 			<Monogram
 				size={26}
@@ -43,7 +47,7 @@ function isActive(href: string, path: string): boolean {
 							<a
 								href={item.href}
 								aria-current={active ? 'page' : undefined}
-								class={`relative inline-flex items-center px-3 py-2 text-sm rounded-lg transition-colors duration-200 min-h-[38px] ${
+								class={`relative inline-flex items-center px-3 py-2 text-sm rounded-lg transition-colors duration-200 active:scale-[0.98] min-h-[38px] ${
 									active
 										? 'text-[var(--ink-primary)] font-medium'
 										: 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-hover)]'
@@ -53,7 +57,9 @@ function isActive(href: string, path: string): boolean {
 								{active && (
 									<span
 										aria-hidden="true"
-										class="absolute inset-x-3 bottom-1 h-[1.5px] rounded-full bg-[var(--accent)]"
+										transition:name="nav-underline"
+										transition:animate="none"
+										class="absolute inset-x-2.5 bottom-1 h-[2px] rounded-full bg-[var(--accent)]"
 									/>
 								)}
 							</a>
@@ -68,7 +74,7 @@ function isActive(href: string, path: string): boolean {
 				type="button"
 				id="open-command-palette-btn"
 				aria-label="Open command palette"
-				class="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-2.5 py-1.5 text-xs text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] transition-colors duration-200 cursor-pointer min-h-[36px]"
+				class="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-2.5 py-1.5 text-xs text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] transition-colors duration-200 active:scale-[0.98] cursor-pointer min-h-[36px]"
 			>
 				<svg
 					class="h-3.5 w-3.5"
@@ -89,7 +95,7 @@ function isActive(href: string, path: string): boolean {
 			<button
 				type="button"
 				id="theme-toggle-btn"
-				class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] transition-colors duration-200 cursor-pointer"
+				class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] transition-colors duration-200 active:scale-[0.98] cursor-pointer"
 			>
 				<span class="theme-icon-to-dark items-center justify-center">
 					<svg
@@ -137,7 +143,7 @@ function isActive(href: string, path: string): boolean {
 				aria-expanded="false"
 				aria-controls="mobile-nav-panel"
 				aria-label="Toggle navigation menu"
-				class="inline-flex sm:hidden h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] transition-colors duration-200 cursor-pointer"
+				class="inline-flex sm:hidden h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] transition-colors duration-200 active:scale-[0.98] cursor-pointer"
 			>
 				<svg
 					class="h-4 w-4"
@@ -170,7 +176,7 @@ function isActive(href: string, path: string): boolean {
 						<a
 							href={item.href}
 							aria-current={active ? 'page' : undefined}
-							class={`flex items-center justify-between rounded-lg px-3 py-2.5 text-sm min-h-[44px] ${
+							class={`flex items-center justify-between rounded-lg px-3 py-2.5 text-sm min-h-[44px] transition-colors duration-200 active:scale-[0.98] ${
 								active
 									? 'bg-[var(--bg-surface)] text-[var(--ink-primary)] font-medium'
 									: 'text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)]'
@@ -193,6 +199,13 @@ function isActive(href: string, path: string): boolean {
 
 <script>
 	import { toggleColorScheme, applyMetaScheme, getStoredScheme } from '../lib/theme';
+
+	function closeMobileNav() {
+		const menuBtn = document.getElementById('mobile-menu-btn');
+		const panel = document.getElementById('mobile-nav-panel');
+		if (panel) panel.hidden = true;
+		if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+	}
 
 	function bindHeaderControls() {
 		const themeBtn = document.getElementById('theme-toggle-btn');
@@ -223,9 +236,14 @@ function isActive(href: string, path: string): boolean {
 		}
 	}
 
+	const win = window as unknown as {
+		__jhThemeStorageBound?: boolean;
+		__jhHeaderNavBound?: boolean;
+	};
+
 	// Sync theme if changed in another tab
-	if (!(window as unknown as { __jhThemeStorageBound?: boolean }).__jhThemeStorageBound) {
-		(window as unknown as { __jhThemeStorageBound?: boolean }).__jhThemeStorageBound = true;
+	if (!win.__jhThemeStorageBound) {
+		win.__jhThemeStorageBound = true;
 		window.addEventListener('storage', (event) => {
 			if (event.key === 'color-scheme') {
 				applyMetaScheme(getStoredScheme());
@@ -233,6 +251,10 @@ function isActive(href: string, path: string): boolean {
 		});
 	}
 
-	document.addEventListener('astro:page-load', bindHeaderControls);
+	if (!win.__jhHeaderNavBound) {
+		win.__jhHeaderNavBound = true;
+		document.addEventListener('astro:after-swap', closeMobileNav);
+		document.addEventListener('astro:page-load', bindHeaderControls);
+	}
 	bindHeaderControls();
 </script>

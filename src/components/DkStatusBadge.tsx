@@ -13,6 +13,7 @@ export interface DkStatusData {
 interface Props {
 	variant?: 'card' | 'inline' | 'dot';
 	showLink?: boolean;
+	showLatency?: boolean;
 }
 
 let cachedStatus: DkStatusData | null = null;
@@ -38,7 +39,11 @@ async function fetchDkStatus(): Promise<DkStatusData | null> {
 	}
 }
 
-export default function DkStatusBadge({ variant = 'inline', showLink = true }: Props) {
+export default function DkStatusBadge({
+	variant = 'inline',
+	showLink = true,
+	showLatency = false,
+}: Props) {
 	const [status, setStatus] = useState<DkStatusData | null>(() => cachedStatus);
 	const [loading, setLoading] = useState<boolean>(() => cachedStatus === null);
 
@@ -86,10 +91,7 @@ export default function DkStatusBadge({ variant = 'inline', showLink = true }: P
 						boxShadow: isOnline ? '0 0 0 3px var(--accent-soft)' : 'none',
 					}}
 				/>
-				<span>
-					dk.jerryhan.co · {stateText}
-					{isOnline && status?.version ? ` v${status.version}` : ''}
-				</span>
+				<span>dk.jerryhan.co · {stateText}</span>
 			</a>
 		);
 	}
@@ -115,12 +117,11 @@ export default function DkStatusBadge({ variant = 'inline', showLink = true }: P
 							<span className="font-mono text-xs font-normal text-[var(--ink-muted)]">
 								{stateText}
 								{isOnline && status?.version ? ` · v${status.version}` : ''}
-								{isOnline && status?.latencyMs ? ` · ${status.latencyMs}ms` : ''}
+								{showLatency && isOnline && status?.latencyMs ? ` · ${status.latencyMs}ms` : ''}
 							</span>
 						</div>
 						<p className="text-xs text-[var(--ink-muted)] mt-0.5">
-							Oracle Free Tier VM via Cloudflare Tunnel · Passcode-gated API · Public{' '}
-							<code className="font-mono">/healthz</code> probe
+							NFL &amp; NBA prediction engine · Live instance
 						</p>
 					</div>
 				</div>
@@ -153,7 +154,7 @@ export default function DkStatusBadge({ variant = 'inline', showLink = true }: P
 			/>
 			<span className="text-[var(--ink-secondary)]">{stateText}</span>
 			{isOnline && status?.version && <span>· v{status.version}</span>}
-			{isOnline && status?.latencyMs && <span>· {status.latencyMs}ms</span>}
+			{showLatency && isOnline && status?.latencyMs && <span>· {status.latencyMs}ms</span>}
 			{showLink && (
 				<a
 					href="https://dk.jerryhan.co"

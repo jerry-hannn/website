@@ -98,14 +98,6 @@ import { SITE } from '../data/site';
 									<li>{bullet}</li>
 								))}
 							</ul>
-
-							<ul class="no-print flex flex-wrap gap-1.5 pt-1" aria-label="Technologies">
-								{item.tags.map((tag) => (
-									<li class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--ink-muted)]">
-										{tag}
-									</li>
-								))}
-							</ul>
 						</div>
 					</li>
 				))}
@@ -180,15 +172,6 @@ import { SITE } from '../data/site';
 									<li>{line}</li>
 								))}
 							</ul>
-							{item.tags && item.tags.length > 0 && (
-								<ul class="no-print flex flex-wrap gap-1.5 pt-1" aria-label="Stack">
-									{item.tags.map((tag) => (
-										<li class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--ink-muted)]">
-											{tag}
-										</li>
-									))}
-								</ul>
-							)}
 						</div>
 					</li>
 				))}

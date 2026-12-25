@@ -2,7 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import KaresansuiCanvas from '../components/lab/KaresansuiCanvas';
 import EventContractKellyTool from '../components/lab/EventContractKellyTool';
-import { NOW, USES } from '../data/now';
+import Disclosure from '../components/Disclosure.astro';
+import { HOSTING_DETAILS, NOW, USES } from '../data/now';
 ---
 
 <BaseLayout
@@ -16,8 +17,7 @@ import { NOW, USES } from '../data/now';
 			<p class="eyebrow">Lab · Now · Uses</p>
 			<h1 class="display-title">Now, small experiments, and my setup.</h1>
 			<p class="text-[1.03rem] leading-[1.72] text-[var(--ink-secondary)] max-w-[60ch]">
-				What I’m spending time on lately, a couple of interactive things that run entirely in the browser,
-				and the tools I use day to day.
+				What I’m up to lately, a couple of small experiments, and my setup.
 			</p>
 		</header>
 
@@ -48,7 +48,7 @@ import { NOW, USES } from '../data/now';
 		<section aria-labelledby="studies-heading" class="space-y-8">
 			<div class="flex flex-wrap items-baseline justify-between gap-3">
 				<h2 id="studies-heading" class="section-heading">Playground</h2>
-				<span class="eyebrow">Client-Side Only</span>
+				<span class="eyebrow">Interactive</span>
 			</div>
 
 			<div class="space-y-10">
@@ -96,6 +96,20 @@ import { NOW, USES } from '../data/now';
 					</div>
 				))}
 			</div>
+
+			<Disclosure
+				label="Show hosting details"
+				hint="How jerryhan.co & dk.jerryhan.co run"
+			>
+				<ul class="space-y-4">
+					{HOSTING_DETAILS.map((entry) => (
+						<li class="space-y-1">
+							<p class="text-sm font-medium text-[var(--ink-primary)]">{entry.name}</p>
+							<p class="text-sm leading-relaxed text-[var(--ink-secondary)]">{entry.note}</p>
+						</li>
+					))}
+				</ul>
+			</Disclosure>
 		</section>
 	</div>
 </BaseLayout>

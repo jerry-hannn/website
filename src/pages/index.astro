@@ -31,10 +31,9 @@ const projects = (await getCollection('projects'))
 			</h1>
 
 			<p class="text-[1.06rem] leading-[1.72] text-[var(--ink-secondary)] max-w-[58ch]">
-				I’m <span class="text-[var(--ink-primary)] font-medium">Jerry Han</span> — Northwestern CS ’26
-				(Systems), previously interning at AWS and Capital One. At Google I profile and tune C++ mobile ad
-				serving infrastructure. Outside work I build sports pricing models, iOS apps, and small tools for
-				myself.
+				I’m <span class="text-[var(--ink-primary)] font-medium">Jerry Han</span> — Northwestern CS ’26,
+				previously at AWS and Capital One. At Google I work on C++ performance and mobile ad serving.
+				Outside work I build sports pricing models, iOS apps, and small tools for myself.
 			</p>
 
 			<div class="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
@@ -77,16 +76,16 @@ const projects = (await getCollection('projects'))
 
 				<div class="space-y-2 md:border-l md:border-[var(--border-subtle)] md:pl-10">
 					<div class="flex items-center justify-between gap-3">
-						<p class="eyebrow">Live on Oracle VM</p>
+						<p class="eyebrow">Live Project</p>
 						<a
 							href="/projects/dk-predictions-model"
 							class="font-mono text-xs text-[var(--ink-muted)] hover:text-[var(--accent)] transition-colors"
 						>
-							How it works →
+							View project →
 						</a>
 					</div>
 					<p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-						DKeX (NFL &amp; NBA pricing engine) served through a Cloudflare Tunnel.
+						DKeX — NFL &amp; NBA prediction engine.
 					</p>
 					<div class="pt-1">
 						<DkStatusBadge variant="inline" client:idle />
@@ -142,7 +141,7 @@ const projects = (await getCollection('projects'))
 
 						<h3
 							transition:name={`project-title-${project.id}`}
-							class="font-serif text-2xl sm:text-[1.7rem] leading-snug tracking-[-0.02em]"
+							class="font-serif text-2xl sm:text-[1.7rem] leading-snug tracking-[-0.02em] w-fit"
 						>
 							<a
 								href={`/projects/${project.id}`}
@@ -155,14 +154,6 @@ const projects = (await getCollection('projects'))
 						<p class="text-[0.96rem] leading-relaxed text-[var(--ink-secondary)]">
 							{project.data.tagline}
 						</p>
-
-						<ul class="flex flex-wrap gap-1.5 pt-1" aria-label="Technologies used">
-							{project.data.stack.slice(0, 5).map((tech) => (
-								<li class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--ink-muted)]">
-									{tech}
-								</li>
-							))}
-						</ul>
 
 						<div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-sm">
 							<a href={`/projects/${project.id}`} class="editorial-link font-medium">

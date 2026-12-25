@@ -1,8 +1,8 @@
 ---
 title: 'DKeX — DraftKings Predictions Model'
 shortTitle: 'DKeX'
-tagline: 'NFL & NBA event-contract pricing engine with walk-forward calibration, a SQLite CLV ledger, and live in-play updates.'
-summary: 'Self-hosted FastAPI pricing engine running on an Oracle Free Tier VM behind a Cloudflare Tunnel at dk.jerryhan.co.'
+tagline: 'NFL & NBA event-contract pricing engine with live in-play updates and closing-line tracking.'
+summary: 'Live NFL & NBA prediction engine at dk.jerryhan.co with out-of-sample calibration and position tracking.'
 year: '2026'
 order: 1
 featured: true
@@ -25,29 +25,26 @@ metrics:
   - label: 'Auth'
     value: 'Passcode-Gated /api/*'
 highlights:
-  - 'Prices pre-game and live in-play NFL & NBA event contracts alongside sportsbook markets (props, arbs, middles, and correlated parlays).'
-  - 'Uses walk-forward validation and a SQLite position ledger to measure Closing Line Value (CLV) after games close.'
-  - 'Runs continuously on an Oracle Cloud Free Tier VM with zero open inbound ports via Cloudflare Tunnel.'
+  - 'Prices pre-game and live in-play NFL & NBA event contracts alongside sportsbook markets, props, arbs, middles, and correlated parlays.'
+  - 'Validates probabilities on rolling out-of-sample windows and logs every position against closing lines.'
+  - 'Runs continuously on a dedicated private instance so game-day tracking stays fast and isolated from this site.'
+techDetails:
+  - heading: 'Codebase Structure'
+    body: 'The codebase under src/ breaks down into five parts:'
+    items:
+      - 'Data (src/data): Pulls NFL and NBA data (nflreadpy, nba_api) and live market prices over async httpx, with manual line override hooks when lines move faster than feeds.'
+      - 'Pricing & Engine (src/models, src/engine): Evaluates binary event contracts, pre-game and live in-play win probabilities, player props, arbs/middles, bonus-bet conversions, steam lag, and correlated SGPs.'
+      - 'Backtesting (src/backtest): Walks forward across rolling time windows to avoid leakage and tracks Brier score, log-loss, and bin calibration.'
+      - 'Ledger (src/storage): Stores open positions, paired hedges, and closing-line captures in SQLite (DATA_DIR/dk_model.sqlite3) so every call can be audited afterward.'
+      - 'API & UI (src/web): One FastAPI + Uvicorn process serves both the JSON API and a lightweight vanilla HTML/CSS/JS frontend.'
+  - heading: 'Hosting & Security'
+    body: 'Runs live at dk.jerryhan.co on an Oracle Cloud Free Tier VM behind a Cloudflare Tunnel:'
+    items:
+      - 'No open inbound ports: cloudflared holds an outbound encrypted tunnel to Cloudflare’s edge, so the VM firewall stays closed.'
+      - 'Passcode-gated API: All /api/* endpoints require APP_PASSCODE via a signed HttpOnly cookie (dkex_session), while GET /healthz stays public for simple liveness checks.'
+      - 'Isolated from jerryhan.co: This site runs statically on Cloudflare Workers and checks /healthz through a cached edge route (/api/dk-status), keeping Python compute separate from the portfolio.'
 ---
 
-## Background
+Sports models are easy to make look good on a single historical split and quick to fall apart live. **DKeX** started as a way to move from loose notebooks to a real tool I could actually use on game days — focused on checking whether a 62% predicted probability really wins around 62% of the time, and logging every evaluated call against closing lines.
 
-Sports models are easy to make look good on a single historical train/test split and quick to fall apart live. **DKeX** started as a way to move from loose notebooks to a real service I could actually run on game days — focused on checking whether a 62% predicted probability really wins around 62% of the time out-of-sample, and logging every evaluated position against closing lines.
-
-## How It’s Structured
-
-The codebase in `src/` breaks down into five parts:
-
-- **Data (`src/data`)**: Pulls NFL and NBA data (`nflreadpy`, `nba_api`) and live market prices over async `httpx`, with manual line override hooks when lines move faster than feeds.
-- **Pricing & Engine (`src/models`, `src/engine`)**: Evaluates binary event contracts, pre-game and live in-play win probabilities, player props, arbs/middles, bonus-bet conversions, steam lag, and correlated SGPs.
-- **Backtesting (`src/backtest`)**: Walks forward across rolling time windows to avoid leakage and tracks Brier score, log-loss, and bin calibration.
-- **Ledger (`src/storage`)**: Stores open positions, paired hedges, and closing-line captures in SQLite (`DATA_DIR/dk_model.sqlite3`) so every call can be audited afterward.
-- **API & UI (`src/web`)**: One FastAPI + Uvicorn process serves both the JSON API and a lightweight vanilla HTML/CSS/JS frontend.
-
-## Hosting Setup
-
-DKeX runs live at [dk.jerryhan.co](https://dk.jerryhan.co) on an **Oracle Cloud Free Tier VM** behind a **Cloudflare Tunnel**:
-
-1. **No open inbound ports**: `cloudflared` holds an outbound encrypted tunnel to Cloudflare’s edge, so the VM firewall stays closed.
-2. **Passcode-gated API**: All `/api/*` endpoints require `APP_PASSCODE` via a signed `HttpOnly` cookie (`dkex_session`), while `GET /healthz` stays public for simple liveness checks.
-3. **Isolated from jerryhan.co**: This site runs statically on Cloudflare Workers and checks `/healthz` through a cached edge route (`/api/dk-status`), keeping Python compute completely separate from the portfolio.
+On game days it prices both pre-game and live in-play NFL and NBA markets, tracks open positions and hedges, and makes it straightforward to audit how well the model held up once games settle. It runs live at [dk.jerryhan.co](https://dk.jerryhan.co).

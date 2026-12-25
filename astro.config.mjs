@@ -11,7 +11,7 @@ export default defineConfig({
 	site: 'https://jerryhan.co',
 	output: 'static',
 	prefetch: {
-		prefetchAll: false,
+		prefetchAll: true,
 		defaultStrategy: 'hover',
 	},
 	integrations: [

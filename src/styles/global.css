@@ -437,12 +437,60 @@
 		navigation: auto;
 	}
 
+	::view-transition-group(*) {
+		animation-duration: 320ms;
+		animation-timing-function: var(--ease-japandi);
+	}
+
+	::view-transition-group(root) {
+		animation-duration: 0ms;
+	}
+
 	::view-transition-old(root) {
-		animation: 220ms var(--ease-japandi) both vt-fade-out;
+		animation: 150ms cubic-bezier(0.4, 0, 1, 1) both vt-fade-out;
 	}
 
 	::view-transition-new(root) {
-		animation: 300ms var(--ease-japandi) both vt-fade-in;
+		animation: 260ms var(--ease-japandi) 70ms both vt-fade-in;
+	}
+
+	::view-transition-group(site-header) {
+		z-index: 20;
+		animation: none;
+	}
+
+	::view-transition-old(site-header) {
+		display: none;
+		animation: none;
+	}
+
+	::view-transition-new(site-header) {
+		animation: none;
+	}
+
+	::view-transition-group(nav-underline) {
+		z-index: 30;
+		animation-duration: 340ms;
+		animation-timing-function: var(--ease-japandi);
+	}
+
+	::view-transition-old(nav-underline):not(:only-child) {
+		display: none;
+		animation: none;
+	}
+
+	::view-transition-old(nav-underline):only-child {
+		animation: 150ms ease-out both vt-fade-out;
+	}
+
+	::view-transition-new(nav-underline):not(:only-child) {
+		animation: none;
+		height: 100%;
+		width: 100%;
+	}
+
+	::view-transition-new(nav-underline):only-child {
+		animation: 220ms var(--ease-japandi) both vt-fade-in;
 	}
 
 	@keyframes vt-fade-out {
@@ -452,7 +500,7 @@
 		}
 		to {
 			opacity: 0;
-			transform: translateY(-4px);
+			transform: translateY(-5px);
 		}
 	}
 
@@ -468,16 +516,176 @@
 	}
 }
 
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
+	}
+}
+
 /* ==========================================================================
-   Scroll-Driven Editorial Reveals (Progressive Enhancement)
+   Animated Native <details> Disclosures
+   ========================================================================== */
+
+.disclosure-panel {
+	border: 1px solid var(--border-subtle);
+	border-radius: 0.875rem;
+	background-color: var(--bg-surface-elevated);
+	overflow: clip;
+	transition: border-color 240ms var(--ease-japandi);
+}
+
+.disclosure-panel:hover {
+	border-color: var(--border-strong);
+}
+
+.disclosure-inline {
+	border: 0;
+	background: transparent;
+}
+
+.disclosure-summary {
+	list-style: none;
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.15rem 0.55rem;
+	cursor: pointer;
+	user-select: none;
+	min-block-size: 2.5rem;
+	transition:
+		background-color 200ms var(--ease-japandi),
+		color 200ms var(--ease-japandi);
+}
+
+.disclosure-summary::-webkit-details-marker {
+	display: none;
+}
+
+.disclosure-summary::before {
+	content: '';
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+		no-repeat center / contain;
+	background-color: currentColor;
+	inline-size: 0.95em;
+	block-size: 0.95em;
+	flex-shrink: 0;
+	opacity: 0.75;
+	rotate: -90deg;
+}
+
+.disclosure-summary:dir(rtl)::before {
+	rotate: 90deg;
+}
+
+details[open] > .disclosure-summary::before {
+	rotate: 0deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.disclosure-summary::before {
+		transition: rotate 240ms var(--ease-japandi);
+	}
+}
+
+.disclosure-panel > .disclosure-summary {
+	padding: 0.875rem 1.25rem;
+	font-size: 0.875rem;
+	font-weight: 500;
+	color: var(--ink-primary);
+}
+
+.disclosure-panel > .disclosure-summary:hover {
+	background-color: var(--bg-hover);
+}
+
+.disclosure-panel > .disclosure-summary:focus-visible {
+	outline-offset: -2px;
+	border-radius: 0.8rem;
+}
+
+.disclosure-inline > .disclosure-summary {
+	padding: 0.15rem 0;
+	min-block-size: 1.75rem;
+	font-size: 0.75rem;
+	font-weight: 400;
+	color: var(--ink-muted);
+}
+
+.disclosure-inline > .disclosure-summary:hover {
+	color: var(--ink-primary);
+}
+
+.disclosure-label {
+	min-inline-size: 0;
+}
+
+.disclosure-hint {
+	margin-inline-start: auto;
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+	font-weight: 400;
+	color: var(--ink-muted);
+}
+
+@media (max-width: 28rem) {
+	.disclosure-hint {
+		flex-basis: 100%;
+		margin-inline-start: calc(0.95em + 0.55rem);
+	}
+}
+
+.disclosure-panel > .disclosure-body {
+	border-top: 1px solid var(--border-subtle);
+	padding: 1.15rem 1.25rem 1.25rem;
+}
+
+.disclosure-inline > .disclosure-body {
+	padding-top: 0.65rem;
+}
+
+details:is(.disclosure-panel, .disclosure-inline)::details-content {
+	interpolate-size: allow-keywords;
+	overflow: clip;
+	contain: layout;
+}
+
+details:is(.disclosure-panel, .disclosure-inline):not([open])::details-content {
+	block-size: 0;
+	opacity: 0;
+}
+
+details:is(.disclosure-panel, .disclosure-inline)[open]::details-content {
+	block-size: auto;
+	opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	details:is(.disclosure-panel, .disclosure-inline)::details-content {
+		transition-property: block-size, opacity, content-visibility, display;
+		transition-duration: 300ms;
+		transition-timing-function: var(--ease-japandi);
+		transition-behavior: allow-discrete;
+	}
+}
+
+/* ==========================================================================
+   Scroll-Driven Editorial Reveals & Micro-Animations (Progressive Enhancement)
    ========================================================================== */
 
 @media (prefers-reduced-motion: no-preference) {
+	.kelly-active-dot {
+		transition:
+			cx 260ms var(--ease-japandi),
+			cy 260ms var(--ease-japandi);
+	}
+
 	@supports ((animation-timeline: view()) and (animation-range: entry)) {
 		@keyframes japandi-reveal {
 			from {
-				opacity: 0.01;
-				transform: translateY(16px);
+				opacity: 0.15;
+				transform: translateY(12px);
 			}
 			to {
 				opacity: 1;
@@ -488,7 +696,7 @@
 		.reveal-scroll {
 			animation: japandi-reveal linear both;
 			animation-timeline: view();
-			animation-range: entry 0% entry 28%;
+			animation-range: entry 0% entry 18%;
 		}
 	}
 }
@@ -569,6 +777,7 @@ dialog.cmd-dialog[open]:where(:not([data-closing])) {
 
 @media (forced-colors: active) {
 	.surface-card,
+	.disclosure-panel,
 	.kbd-hint,
 	dialog.cmd-dialog {
 		border: 1px solid CanvasText;
@@ -624,6 +833,25 @@ dialog.cmd-dialog[open]:where(:not([data-closing])) {
 		border: none !important;
 		box-shadow: none !important;
 		padding: 0 !important;
+	}
+
+	.disclosure-panel {
+		background: transparent !important;
+		border: none !important;
+		border-radius: 0 !important;
+	}
+
+	.disclosure-summary::before {
+		display: none !important;
+	}
+
+	.disclosure-panel > .disclosure-summary {
+		padding-inline: 0 !important;
+	}
+
+	.disclosure-panel > .disclosure-body {
+		border-top: none !important;
+		padding-inline: 0 !important;
 	}
 
 	.print-only {

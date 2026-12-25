@@ -366,6 +366,7 @@ export default function EventContractKellyTool() {
 
 									{/* Active discipline dot */}
 									<circle
+										className="kelly-active-dot"
 										cx={chart.selX}
 										cy={chart.selY}
 										r="4.5"
@@ -401,9 +402,25 @@ export default function EventContractKellyTool() {
 				</div>
 			</div>
 
-			<div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-3 text-xs text-[var(--ink-muted)]">
-				Half-Kelly captures ~75% of max log-growth with much lower variance when probability estimates are noisy.
-				Runs entirely in the browser with no backend calls.
+			<div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-3">
+				<details className="disclosure-inline">
+					<summary className="disclosure-summary text-xs text-[var(--ink-muted)]">
+						<span className="disclosure-label">Show formula &amp; notes</span>
+					</summary>
+					<div className="disclosure-body text-xs leading-relaxed text-[var(--ink-muted)] space-y-1.5">
+						<p>
+							For a binary contract at effective cost <code className="font-mono">c</code> with model win
+							probability <code className="font-mono">p</code>, expected value is{' '}
+							<code className="font-mono">(p − c) / c</code> per dollar risked and full Kelly stakes{' '}
+							<code className="font-mono">f* = (p − c) / (1 − c)</code> of bankroll when{' '}
+							<code className="font-mono">p &gt; c</code>.
+						</p>
+						<p>
+							Half-Kelly captures ~75% of max log-growth with much lower variance when probability
+							estimates are noisy. Runs entirely in the browser.
+						</p>
+					</div>
+				</details>
 			</div>
 		</div>
 	);

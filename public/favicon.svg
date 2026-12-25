@@ -1,26 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <style>
-    .bg-top { stop-color: #262420; }
-    .bg-bot { stop-color: #151412; }
-    .frame { stroke: #383530; }
-    .mark { stroke: #F6F4EF; fill: #F6F4EF; }
-    .mark-stroke { stroke: #F6F4EF; fill: none; }
+    .bg { fill: #1C1B19; stroke: #383530; }
+    .mark-stroke { fill: none; stroke: #F6F4EF; }
+    .mark-fill { fill: #F6F4EF; stroke: none; }
     @media (prefers-color-scheme: dark) {
-      .bg-top { stop-color: #F6F4EF; }
-      .bg-bot { stop-color: #E9E4DA; }
-      .frame { stroke: #D2CBC0; }
-      .mark { stroke: #181715; fill: #181715; }
-      .mark-stroke { stroke: #181715; fill: none; }
+      .bg { fill: #F6F4EF; stroke: #D2CBC0; }
+      .mark-stroke { stroke: #1C1B19; }
+      .mark-fill { fill: #1C1B19; }
     }
   </style>
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" class="bg-top"/>
-      <stop offset="100%" class="bg-bot"/>
-    </linearGradient>
-  </defs>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="url(#bg)" class="frame" stroke-width="1.5"/>
+  <rect class="bg" x="2" y="2" width="60" height="60" rx="14" fill="#1C1B19" stroke="#383530" stroke-width="1.5"/>
   <!-- Adapted geometric JH monogram from dk-predictions-model/jerryhan-favicon.svg -->
-  <path d="M25.25 18 V37.5 A5.75 5.75 0 0 1 13.75 37.5" class="mark-stroke" stroke-width="5.5" stroke-linecap="butt"/>
-  <path d="M33.5 18 H39 V29.25 H47.5 V18 H53 V46 H47.5 V34.75 H39 V46 H33.5 Z" class="mark"/>
+  <path class="mark-stroke" d="M25.25 18 V37.5 A5.75 5.75 0 0 1 13.75 37.5" fill="none" stroke="#F6F4EF" stroke-width="5.5" stroke-linecap="butt"/>
+  <path class="mark-fill" d="M33.5 18 H39 V29.25 H47.5 V18 H53 V46 H47.5 V34.75 H39 V46 H33.5 Z" fill="#F6F4EF" stroke="none"/>
 </svg>

@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectVisual from '../../components/ProjectVisual.astro';
 import DkStatusBadge from '../../components/DkStatusBadge';
+import Disclosure from '../../components/Disclosure.astro';
 
 export async function getStaticPaths() {
 	const projects = (await getCollection('projects')).sort(
@@ -55,7 +56,7 @@ const { Content } = await render(project);
 				</span>
 			</div>
 
-			<h1 transition:name={`project-title-${project.id}`} class="display-title">
+			<h1 transition:name={`project-title-${project.id}`} class="display-title w-fit">
 				{project.data.title}
 			</h1>
 
@@ -92,7 +93,7 @@ const { Content } = await render(project);
 		<!-- Live Status Banner for DKeX -->
 		{project.data.hasLiveStatus && (
 			<div class="mt-8">
-				<DkStatusBadge variant="card" client:load />
+				<DkStatusBadge variant="card" showLatency={true} client:load />
 			</div>
 		)}
 
@@ -106,61 +107,83 @@ const { Content } = await render(project);
 			/>
 		</div>
 
-		<!-- Metrics & Stack Metadata Grid -->
-		<section
-			aria-label="Project specifications"
-			class="mt-10 grid gap-6 border-y border-[var(--border-subtle)] py-8 sm:grid-cols-2 lg:grid-cols-4"
-		>
-			{project.data.metrics.map((metric) => (
-				<div class="space-y-1">
-					<p class="eyebrow">{metric.label}</p>
-					<p class="text-sm font-medium text-[var(--ink-primary)]">{metric.value}</p>
-				</div>
-			))}
-		</section>
-
-		<!-- Key Highlights + MDX Body -->
-		<div class="mt-12 grid gap-12 lg:grid-cols-12">
-			<div class="lg:col-span-8 prose-japandi">
+		<!-- Focused Editorial Column -->
+		<div class="mt-10 max-w-3xl space-y-10">
+			<div class="prose-japandi">
 				<Content />
 			</div>
 
-			<aside class="lg:col-span-4 space-y-8">
-				{project.data.highlights.length > 0 && (
-					<div class="surface-card p-5 space-y-3.5">
-						<h2 class="eyebrow font-normal">Summary</h2>
-						<ul class="space-y-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] list-disc pl-4 marker:text-[var(--accent)]">
-							{project.data.highlights.map((point) => (
-								<li>{point}</li>
-							))}
-						</ul>
-					</div>
-				)}
-
-				<div class="surface-card p-5 space-y-3.5">
-					<h2 class="eyebrow font-normal">Stack</h2>
-					<ul class="flex flex-wrap gap-1.5">
-						{project.data.stack.map((tech) => (
-							<li class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 font-mono text-xs text-[var(--ink-secondary)]">
-								{tech}
-							</li>
+			{project.data.highlights.length > 0 && (
+				<section
+					aria-labelledby="highlights-heading"
+					class="border-t border-[var(--border-subtle)] pt-8 space-y-3.5"
+				>
+					<h2 id="highlights-heading" class="eyebrow font-normal">Highlights</h2>
+					<ul class="space-y-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] list-disc pl-4 marker:text-[var(--accent)]">
+						{project.data.highlights.map((point) => (
+							<li>{point}</li>
 						))}
 					</ul>
-				</div>
+				</section>
+			)}
 
-				{project.data.hasLiveStatus && (
-					<div class="surface-card p-5 space-y-2.5">
-						<h2 class="eyebrow font-normal">In the Lab</h2>
-						<p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-							There’s a small browser-only EV &amp; Kelly sizing calculator in /lab using the same binary
-							contract math.
-						</p>
-						<a href="/lab#kelly-lab" class="editorial-link inline-block text-sm font-medium pt-1">
-							Try it in /lab →
-						</a>
+			{project.data.hasLiveStatus && (
+				<p class="text-sm text-[var(--ink-muted)]">
+					<a href="/lab#kelly-lab" class="editorial-link text-[var(--ink-secondary)]">
+						Try the EV &amp; Kelly sizing calculator in /lab →
+					</a>
+				</p>
+			)}
+
+			{(project.data.metrics.length > 0 ||
+				project.data.stack.length > 0 ||
+				project.data.techDetails.length > 0) && (
+				<Disclosure label="Show technical details" hint="Architecture, stack & specs">
+					<div class="space-y-6">
+						{project.data.metrics.length > 0 && (
+							<dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 border-b border-[var(--border-subtle)] pb-5">
+								{project.data.metrics.map((metric) => (
+									<div class="space-y-1">
+										<dt class="eyebrow text-[10.5px]">{metric.label}</dt>
+										<dd class="text-sm font-medium text-[var(--ink-primary)]">{metric.value}</dd>
+									</div>
+								))}
+							</dl>
+						)}
+
+						{project.data.stack.length > 0 && (
+							<div class="space-y-2.5">
+								<h3 class="eyebrow text-[10.5px] font-normal">Stack</h3>
+								<ul class="flex flex-wrap gap-1.5">
+									{project.data.stack.map((tech) => (
+										<li class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 font-mono text-xs text-[var(--ink-secondary)]">
+											{tech}
+										</li>
+									))}
+								</ul>
+							</div>
+						)}
+
+						{project.data.techDetails.map((detail) => (
+							<div class="space-y-2">
+								<h3 class="font-serif text-base font-medium text-[var(--ink-primary)]">
+									{detail.heading}
+								</h3>
+								{detail.body && (
+									<p class="text-sm leading-relaxed text-[var(--ink-secondary)]">{detail.body}</p>
+								)}
+								{detail.items.length > 0 && (
+									<ul class="space-y-1.5 text-sm leading-relaxed text-[var(--ink-secondary)] list-disc pl-4 marker:text-[var(--accent)]">
+										{detail.items.map((item) => (
+											<li>{item}</li>
+										))}
+									</ul>
+								)}
+							</div>
+						))}
 					</div>
-				)}
-			</aside>
+				</Disclosure>
+			)}
 		</div>
 
 		<!-- Prev / Next Navigation -->
