@@ -34,7 +34,7 @@ pnpm build     # Regenerate OG cards + production build
    - In the Cloudflare dashboard, go to **Compute (Workers) → Workers & Pages → Create → Import a repository**.
    - Select **`jerry-hannn/website`** (`main` branch).
    - Build command: `pnpm build`
-   - Deploy command: `npx cf workers deploy` (uses `cloudflare.config.ts`).
+   - Deploy command: `npx cf deploy --prebuilt` (uses `cloudflare.config.ts`).
    - Production pushes auto-deploy; pull requests receive free Preview URLs.
 
 2. **Bind `jerryhan.co` Custom Domain**
