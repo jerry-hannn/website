@@ -124,6 +124,7 @@
 		-moz-osx-font-smoothing: grayscale;
 		font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 		scroll-behavior: smooth;
+		scrollbar-gutter: stable;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
@@ -437,21 +438,33 @@
 		navigation: auto;
 	}
 
+	.vt-header {
+		view-transition-name: site-header;
+	}
+
+	@media (min-width: 640px) {
+		.vt-nav-underline {
+			view-transition-name: nav-underline;
+		}
+	}
+
 	::view-transition-group(*) {
-		animation-duration: 320ms;
+		animation-duration: 480ms;
 		animation-timing-function: var(--ease-japandi);
 	}
 
 	::view-transition-group(root) {
-		animation-duration: 0ms;
+		animation: none;
 	}
 
 	::view-transition-old(root) {
-		animation: 150ms cubic-bezier(0.4, 0, 1, 1) both vt-fade-out;
+		animation: 280ms cubic-bezier(0.4, 0, 0.2, 1) both vt-fade-out;
+		mix-blend-mode: normal;
 	}
 
 	::view-transition-new(root) {
-		animation: 260ms var(--ease-japandi) 70ms both vt-fade-in;
+		animation: 480ms var(--ease-japandi) 210ms both vt-fade-in;
+		mix-blend-mode: normal;
 	}
 
 	::view-transition-group(site-header) {
@@ -460,37 +473,42 @@
 	}
 
 	::view-transition-old(site-header) {
-		display: none;
+		opacity: 0;
 		animation: none;
+		mix-blend-mode: normal;
 	}
 
 	::view-transition-new(site-header) {
 		animation: none;
+		mix-blend-mode: normal;
 	}
 
+	/* Preserve UA morph animation-name so the underline visibly glides & resizes across tabs */
 	::view-transition-group(nav-underline) {
 		z-index: 30;
-		animation-duration: 340ms;
+		animation-duration: 540ms;
 		animation-timing-function: var(--ease-japandi);
 	}
 
 	::view-transition-old(nav-underline):not(:only-child) {
-		display: none;
+		opacity: 0;
 		animation: none;
+		mix-blend-mode: normal;
 	}
 
 	::view-transition-old(nav-underline):only-child {
-		animation: 150ms ease-out both vt-fade-out;
+		animation: 220ms ease-out both vt-fade-out;
 	}
 
 	::view-transition-new(nav-underline):not(:only-child) {
 		animation: none;
 		height: 100%;
 		width: 100%;
+		mix-blend-mode: normal;
 	}
 
 	::view-transition-new(nav-underline):only-child {
-		animation: 220ms var(--ease-japandi) both vt-fade-in;
+		animation: 340ms var(--ease-japandi) 180ms both vt-fade-in;
 	}
 
 	@keyframes vt-fade-out {
@@ -500,14 +518,14 @@
 		}
 		to {
 			opacity: 0;
-			transform: translateY(-5px);
+			transform: translateY(-10px);
 		}
 	}
 
 	@keyframes vt-fade-in {
 		from {
 			opacity: 0;
-			transform: translateY(6px);
+			transform: translateY(12px);
 		}
 		to {
 			opacity: 1;

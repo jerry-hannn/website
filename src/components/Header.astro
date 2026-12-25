@@ -20,9 +20,7 @@ function isActive(href: string, path: string): boolean {
 ---
 
 <header
-	transition:name="site-header"
-	transition:animate="none"
-	class="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[color-mix(in_oklab,var(--bg-canvas)_88%,transparent)] backdrop-blur-md"
+	class="vt-header sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[color-mix(in_oklab,var(--bg-canvas)_88%,transparent)] backdrop-blur-md"
 >
 	<div class="container-editorial flex h-16 items-center justify-between gap-4">
 		<a
@@ -57,9 +55,7 @@ function isActive(href: string, path: string): boolean {
 								{active && (
 									<span
 										aria-hidden="true"
-										transition:name="nav-underline"
-										transition:animate="none"
-										class="absolute inset-x-2.5 bottom-1 h-[2px] rounded-full bg-[var(--accent)]"
+										class="vt-nav-underline absolute inset-x-2.5 bottom-1 h-[2px] rounded-full bg-[var(--accent)]"
 									/>
 								)}
 							</a>
