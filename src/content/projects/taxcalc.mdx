@@ -1,14 +1,13 @@
 ---
-title: 'Tech Salary Tax Calculator'
+title: 'TaxCalc'
 shortTitle: 'TaxCalc'
-tagline: 'Take-home pay calculator for tech offers covering salary, bonuses, deductions, and RSUs.'
-summary: 'Take-home pay calculator modeling base salary, bonuses, deductions, and live-valued RSU grants.'
+tagline: 'A take-home pay calculator for tech offers covering salary, bonuses, deductions, and RSUs.'
+summary: 'Take-home pay calculator for tech offers with salary, bonuses, deductions, and live RSU quotes.'
 year: '2026'
-order: 3
-featured: true
+order: 4
+featured: false
 status: 'Shipped'
-category: 'Web App'
-role: 'Creator'
+category: 'Web'
 stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Vitest', 'yahoo-finance2']
 repoUrl: 'https://github.com/jerry-hannn/taxcalc'
 visualKind: 'taxcalc'
@@ -21,10 +20,6 @@ metrics:
     value: 'Tailwind v4 · Geist'
   - label: 'Tests'
     value: 'Vitest Suite'
-highlights:
-  - 'Models full tech comp packages — base salary, annual bonus, pre-tax deductions, and vesting RSUs.'
-  - 'Looks up live share prices by company ticker so equity grants reflect current market rates.'
-  - 'Breaks total comp down cleanly into federal, state, and payroll taxes so comparing offers is fast.'
 techDetails:
   - heading: 'Implementation Notes'
     items:
@@ -33,6 +28,6 @@ techDetails:
       - 'Stack: Built with Next.js 16, React 19, strict TypeScript, Tailwind CSS v4, and shadcn/ui, using tabular numbers so totals stay steady as you adjust inputs.'
 ---
 
-Comparing software engineering offers or relocation numbers gets tedious fast when generic tax calculators ignore RSU vesting, bonus withholding, and current stock prices.
+Comparing tech offers or thinking about a move gets annoying fast when most tax calculators ignore RSU vesting, bonus withholding, and current stock prices.
 
-**TaxCalc** brings the whole offer into one view — base salary, annual bonus, pre-tax deductions, and live-valued equity grants — and breaks it down into federal brackets, state tax, and payroll caps so you can see realistic take-home pay side by side.
+I built **TaxCalc** to put a full offer in one place — base salary, bonus, pre-tax deductions, and live-priced RSUs — and break it down by federal, state, and payroll taxes so it’s easy to see actual take-home pay side by side.

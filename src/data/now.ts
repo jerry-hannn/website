@@ -3,98 +3,34 @@ export interface NowSection {
 	items: string[];
 }
 
-export interface UsesGroup {
-	category: string;
-	entries: {
-		name: string;
-		note: string;
-		href?: string;
-	}[];
-}
-
-export interface HostingDetail {
-	name: string;
-	note: string;
-}
-
 export const NOW = {
 	updated: 'December 2026',
-	location: 'Bay Area, CA',
+	location: 'San Francisco, CA',
 	summary:
-		'Settling into the Bay Area, working on serving performance at Google, and building DKeX and Duet on the side.',
+		'Settling into San Francisco, keeping my 130+ week Beli streak alive, getting reps in on the snowboard, and tinkering on Duet.',
 	sections: [
 		{
-			label: 'Work',
+			label: 'Outside Work',
 			items: [
-				'Working on C++ performance and mobile ad serving at Google in Mountain View.',
-				'Focusing on bidding and mediation where small latency wins add up fast.',
+				'Settling into San Francisco and exploring new neighborhoods.',
+				'Cooking more at home and keeping my 130+ week Beli streak alive.',
+				'Learning to snowboard and getting out to the mountains whenever I can.',
 			],
 		},
 		{
-			label: 'Side Projects',
+			label: 'Building',
 			items: [
-				'Running DKeX (dk.jerryhan.co) and tightening its live in-play updates and closing-line tracking.',
-				'Building Duet, a native iOS app for couples that keeps shared budgets and expense splitting in one place.',
+				'Running DKeX (dk.jerryhan.co) on game days and tuning live NFL and NBA updates.',
+				'Tinkering on Duet, an iOS app for couples to track shared budgets and split expenses.',
 				'Keeping jerryhan.co simple, calm, and easy to update.',
 			],
 		},
 		{
-			label: 'Tinkering With',
+			label: 'Work',
 			items: [
-				'Calibration curves, closing-line value, and fractional Kelly sizing for binary event contracts.',
-				'Small interactive web experiments and clean interfaces.',
-				'Keeping my Neovim and tmux setup minimal instead of endlessly tweaking plugins.',
+				'Working as a software engineer at Google in Mountain View on ad serving performance.',
+				'Spending most days profiling C++ services and hunting down latency bottlenecks.',
 			],
 		},
 	] satisfies NowSection[],
 };
-
-export const USES: UsesGroup[] = [
-	{
-		category: 'Editor & Terminal',
-		entries: [
-			{
-				name: 'Neovim (kickstart.nvim)',
-				note: 'Minimal Lua config for fast navigation and editing.',
-				href: 'https://github.com/jerry-hannn/kickstart.nvim',
-			},
-			{
-				name: 'tmux + zsh',
-				note: 'Session management and shell config tracked in my dotfiles repo.',
-				href: 'https://github.com/jerry-hannn/dotfiles',
-			},
-		],
-	},
-	{
-		category: 'Languages',
-		entries: [
-			{
-				name: 'C++',
-				note: 'Systems and performance work.',
-			},
-			{
-				name: 'Python',
-				note: 'Modeling, data pipelines, and quick scripts.',
-			},
-			{
-				name: 'TypeScript',
-				note: 'Web apps and small browser tools.',
-			},
-			{
-				name: 'Swift',
-				note: 'Native iOS apps.',
-			},
-		],
-	},
-];
-
-export const HOSTING_DETAILS: HostingDetail[] = [
-	{
-		name: 'jerryhan.co',
-		note: 'Hosted statically on Cloudflare Workers, with Cloudflare Email Routing forwarding hi@jerryhan.co.',
-	},
-	{
-		name: 'dk.jerryhan.co',
-		note: 'Runs on an Oracle Cloud Free Tier VM behind a Cloudflare Tunnel with zero open inbound ports.',
-	},
-];

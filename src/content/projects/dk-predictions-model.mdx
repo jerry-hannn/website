@@ -1,14 +1,13 @@
 ---
-title: 'DKeX — DraftKings Predictions Model'
+title: 'DKeX'
 shortTitle: 'DKeX'
-tagline: 'NFL & NBA event-contract pricing engine with live in-play updates and closing-line tracking.'
-summary: 'Live NFL & NBA prediction engine at dk.jerryhan.co with out-of-sample calibration and position tracking.'
+tagline: 'An NFL & NBA prediction model for tracking live games, odds, and results.'
+summary: 'NFL & NBA prediction model running live at dk.jerryhan.co.'
 year: '2026'
 order: 1
 featured: true
 status: 'Live'
-category: 'Quantitative Systems'
-role: 'Creator'
+category: 'Sports'
 stack: ['Python 3.11+', 'FastAPI', 'scikit-learn', 'SciPy', 'SQLite', 'Docker', 'Cloudflare Tunnel']
 repoUrl: 'https://github.com/jerry-hannn/dk-predictions-model'
 liveUrl: 'https://dk.jerryhan.co'
@@ -24,10 +23,6 @@ metrics:
     value: '17 Test Suites'
   - label: 'Auth'
     value: 'Passcode-Gated /api/*'
-highlights:
-  - 'Prices pre-game and live in-play NFL & NBA event contracts alongside sportsbook markets, props, arbs, middles, and correlated parlays.'
-  - 'Validates probabilities on rolling out-of-sample windows and logs every position against closing lines.'
-  - 'Runs continuously on a dedicated private instance so game-day tracking stays fast and isolated from this site.'
 techDetails:
   - heading: 'Codebase Structure'
     body: 'The codebase under src/ breaks down into five parts:'
@@ -45,6 +40,6 @@ techDetails:
       - 'Isolated from jerryhan.co: This site runs statically on Cloudflare Workers and checks /healthz through a cached edge route (/api/dk-status), keeping Python compute separate from the portfolio.'
 ---
 
-Sports models are easy to make look good on a single historical split and quick to fall apart live. **DKeX** started as a way to move from loose notebooks to a real tool I could actually use on game days — focused on checking whether a 62% predicted probability really wins around 62% of the time, and logging every evaluated call against closing lines.
+Sports models are easy to make look good in a notebook and quick to fall apart once real games start. I built **DKeX** so I could actually use my NFL and NBA models on game days — checking whether a 62% prediction really wins about 62% of the time and seeing how it holds up against closing lines.
 
-On game days it prices both pre-game and live in-play NFL and NBA markets, tracks open positions and hedges, and makes it straightforward to audit how well the model held up once games settle. It runs live at [dk.jerryhan.co](https://dk.jerryhan.co).
+On game days it updates pre-game and live win probabilities, keeps track of open positions, and logs everything afterward so it’s easy to look back and see what worked. It’s running live at [dk.jerryhan.co](https://dk.jerryhan.co).

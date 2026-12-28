@@ -2,23 +2,19 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import KaresansuiCanvas from '../components/lab/KaresansuiCanvas';
 import EventContractKellyTool from '../components/lab/EventContractKellyTool';
-import Disclosure from '../components/Disclosure.astro';
-import { HOSTING_DETAILS, NOW, USES } from '../data/now';
+import { NOW } from '../data/now';
 ---
 
 <BaseLayout
-	title="Lab & Now"
-	description="What Jerry Han is working on right now, small browser experiments, and daily tools."
+	title="Lab"
+	description="What Jerry Han is up to lately, plus a couple of small interactive experiments."
 	ogImage="/og/lab.png"
 >
 	<div class="container-editorial py-14 sm:py-20 space-y-18">
 		<!-- Header -->
-		<header class="max-w-2xl space-y-5 pb-10 border-b border-[var(--border-subtle)]">
-			<p class="eyebrow">Lab · Now · Uses</p>
-			<h1 class="display-title">Now, small experiments, and my setup.</h1>
-			<p class="text-[1.03rem] leading-[1.72] text-[var(--ink-secondary)] max-w-[60ch]">
-				What I’m up to lately, a couple of small experiments, and my setup.
-			</p>
+		<header class="max-w-2xl space-y-4 pb-10 border-b border-[var(--border-subtle)]">
+			<p class="eyebrow">Lab</p>
+			<h1 class="display-title">Now, and some small fun things.</h1>
 		</header>
 
 		<!-- Now Section -->
@@ -55,61 +51,6 @@ import { HOSTING_DETAILS, NOW, USES } from '../data/now';
 				<KaresansuiCanvas client:idle />
 				<EventContractKellyTool client:idle />
 			</div>
-		</section>
-
-		<!-- Uses & Tooling -->
-		<section aria-labelledby="uses-heading" class="space-y-8 pt-4 border-t border-[var(--border-subtle)]">
-			<div class="flex flex-wrap items-baseline justify-between gap-3">
-				<h2 id="uses-heading" class="section-heading">Uses</h2>
-				<span class="eyebrow">Setup</span>
-			</div>
-
-			<div class="divide-y divide-[var(--border-subtle)]">
-				{USES.map((group) => (
-					<div class="reveal-scroll grid gap-4 py-7 sm:grid-cols-12 sm:gap-8">
-						<div class="sm:col-span-4">
-							<h3 class="font-mono text-xs uppercase tracking-[0.08em] text-[var(--ink-muted)] font-normal">
-								{group.category}
-							</h3>
-						</div>
-						<ul class="sm:col-span-8 space-y-5">
-							{group.entries.map((entry) => (
-								<li class="space-y-1">
-									<div class="text-sm font-medium text-[var(--ink-primary)]">
-										{entry.href ? (
-											<a
-												href={entry.href}
-												target="_blank"
-												rel="noopener noreferrer"
-												class="editorial-link"
-											>
-												{entry.name} ↗
-											</a>
-										) : (
-											entry.name
-										)}
-									</div>
-									<p class="text-sm leading-relaxed text-[var(--ink-secondary)]">{entry.note}</p>
-								</li>
-							))}
-						</ul>
-					</div>
-				))}
-			</div>
-
-			<Disclosure
-				label="Show hosting details"
-				hint="How jerryhan.co & dk.jerryhan.co run"
-			>
-				<ul class="space-y-4">
-					{HOSTING_DETAILS.map((entry) => (
-						<li class="space-y-1">
-							<p class="text-sm font-medium text-[var(--ink-primary)]">{entry.name}</p>
-							<p class="text-sm leading-relaxed text-[var(--ink-secondary)]">{entry.note}</p>
-						</li>
-					))}
-				</ul>
-			</Disclosure>
 		</section>
 	</div>
 </BaseLayout>

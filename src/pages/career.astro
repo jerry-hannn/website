@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CopyEmailButton from '../components/CopyEmailButton';
+import Disclosure from '../components/Disclosure.astro';
 import { CAREER } from '../data/career';
 import { SITE } from '../data/site';
 ---
@@ -16,13 +17,13 @@ import { SITE } from '../data/site';
 		<div class="print-only mb-6 border-b border-neutral-300 pb-4">
 			<h1 class="font-serif text-3xl text-neutral-900">{SITE.fullName}</h1>
 			<p class="mt-1 text-sm text-neutral-700">
-				{SITE.role}, {SITE.company} · Mountain View, CA · {SITE.email} · jerryhan.co · github.com/jerry-hannn
+				{SITE.role}, {SITE.company} · {SITE.location} · {SITE.email} · jerryhan.co · github.com/jerry-hannn
 			</p>
 		</div>
 
 		<!-- Screen Header -->
 		<header class="no-print max-w-2xl space-y-5 pb-12 border-b border-[var(--border-subtle)]">
-			<p class="eyebrow">Career &amp; Resume</p>
+			<p class="eyebrow">Career</p>
 			<h1 class="display-title">{CAREER.headline}</h1>
 			<p class="text-[1.03rem] leading-[1.72] text-[var(--ink-secondary)] max-w-[60ch]">
 				{CAREER.intro}
@@ -134,15 +135,6 @@ import { SITE } from '../data/site';
 									{edu.coursework.join(' · ')}
 								</p>
 							</div>
-
-							<div class="space-y-1">
-								<p class="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
-									Activities
-								</p>
-								<p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-									{edu.activities.join(' · ')}
-								</p>
-							</div>
 						</div>
 					</div>
 				))}
@@ -178,36 +170,66 @@ import { SITE } from '../data/site';
 			</ol>
 		</section>
 
-		<!-- Skills -->
+		<!-- Skills (Collapsed by default, auto-expanded on print) -->
 		<section class="pt-12" aria-labelledby="skills-heading">
-			<div class="mb-8 flex items-baseline justify-between gap-4">
+			<div class="mb-6 flex items-baseline justify-between gap-4">
 				<h2 id="skills-heading" class="section-heading">Skills</h2>
 				<span class="eyebrow">Technical</span>
 			</div>
 
-			<div class="reveal-scroll grid gap-6 sm:grid-cols-2">
-				{CAREER.skills.map((group) => (
-					<div class="surface-card p-5 space-y-2.5">
-						<h3 class="font-mono text-xs uppercase tracking-[0.08em] text-[var(--ink-muted)] font-normal">
-							{group.category}
-						</h3>
-						<p class="text-sm leading-relaxed text-[var(--ink-primary)]">
-							{group.items.join(' · ')}
-						</p>
-					</div>
-				))}
-			</div>
+			<Disclosure
+				label="Show technical skills"
+				hint="Languages, systems, web & data"
+				class="career-skills-disclosure"
+			>
+				<dl class="space-y-4">
+					{CAREER.skills.map((group) => (
+						<div class="grid gap-1 sm:grid-cols-12 sm:gap-6">
+							<dt class="sm:col-span-4 font-mono text-xs uppercase tracking-[0.08em] text-[var(--ink-muted)] pt-0.5">
+								{group.category}
+							</dt>
+							<dd class="sm:col-span-8 text-sm leading-relaxed text-[var(--ink-primary)]">
+								{group.items.join(' · ')}
+							</dd>
+						</div>
+					))}
+				</dl>
+			</Disclosure>
 		</section>
 	</div>
 </BaseLayout>
 
 <script>
+	const win = window as unknown as {
+		__jhCareerPrintBound?: boolean;
+	};
+
 	function bindPrintButton() {
 		const btn = document.getElementById('print-resume-btn');
 		if (btn && btn.dataset.bound !== 'true') {
 			btn.dataset.bound = 'true';
 			btn.addEventListener('click', () => window.print());
 		}
+	}
+
+	if (!win.__jhCareerPrintBound) {
+		win.__jhCareerPrintBound = true;
+		window.addEventListener('beforeprint', () => {
+			document.querySelectorAll<HTMLDetailsElement>('details.career-skills-disclosure').forEach((el) => {
+				if (!el.open) {
+					el.dataset.printExpanded = 'true';
+					el.open = true;
+				}
+			});
+		});
+		window.addEventListener('afterprint', () => {
+			document.querySelectorAll<HTMLDetailsElement>('details.career-skills-disclosure').forEach((el) => {
+				if (el.dataset.printExpanded === 'true') {
+					el.open = false;
+					delete el.dataset.printExpanded;
+				}
+			});
+		});
 	}
 
 	document.addEventListener('astro:page-load', bindPrintButton);

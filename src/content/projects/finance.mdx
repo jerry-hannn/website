@@ -1,14 +1,13 @@
 ---
-title: 'Duet — Couples Finance for iOS'
+title: 'Duet'
 shortTitle: 'Duet'
-tagline: 'Native iOS finance app for couples that keeps shared budgets and expense splitting in one place.'
-summary: 'iOS app for couples combining shared budgets, net-worth tracking, and flexible expense splitting.'
+tagline: 'An iOS app for couples to manage shared budgets and split expenses in one place.'
+summary: 'iOS app for couples combining shared budgets, net worth, and expense splitting.'
 year: '2026'
 order: 2
 featured: true
-status: 'In Development'
+status: 'In Progress'
 category: 'iOS'
-role: 'Creator'
 stack: ['Swift', 'SwiftUI', 'Swift Charts', 'Swift Package Manager', 'XCTest', 'iOS 17+']
 repoUrl: 'https://github.com/jerry-hannn/finance'
 visualKind: 'duet'
@@ -21,10 +20,6 @@ metrics:
     value: 'DuetCore SPM + XCTest'
   - label: 'Bank Sync'
     value: 'Plaid Protocol Ready'
-highlights:
-  - 'Puts shared budgets, net-worth tracking, and partner expense splitting in one native app instead of juggling Splitwise and spreadsheets.'
-  - 'Supports 8 split modes including 50/50, income-proportional Fair Split, itemized receipt splitting with prorated tax and tip, My Treat, and solo entries.'
-  - 'Includes a swipe-to-review inbox and a 5-slide monthly Money Date recap for checking in together.'
 techDetails:
   - heading: 'Expense Splitting Engine'
     body: 'Every shared expense goes through SplitEngine in DuetCore using penny-accurate integer rounding so balances never drift by a cent:'
@@ -41,6 +36,6 @@ techDetails:
       - 'BankSyncProvider Protocol: Ships with an offline demo provider so every screen works immediately in Xcode, while keeping a clean drop-in boundary for Plaid Link + /transactions/sync.'
 ---
 
-Splitting rent and groceries in Splitwise while tracking monthly budgets in a separate finance app always gets out of sync. **Duet** puts both in one native iOS app with a simple toggle to switch between shared, partner, and personal views over the same transactions.
+Splitting rent and groceries in one app while trying to track a monthly budget in another always ends up out of sync. I started building **Duet** to put both in a single iOS app, with an easy switch between shared, partner, and personal views over the same transactions.
 
-It handles everyday splits — from 50/50 and income-proportional bills to itemized grocery receipts with prorated tax and tip — alongside spending-pace budgets, net-worth charts, and a monthly **Money Date** recap to review how the month went together.
+It handles everyday splits — 50/50, proportional by income, or itemized grocery receipts with tax and tip — alongside simple spending-pace budgets and a monthly recap to check in on how the month went together.

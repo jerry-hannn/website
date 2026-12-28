@@ -7,11 +7,11 @@ export const SITE = {
 	url: 'https://jerryhan.co',
 	role: 'Software Engineer',
 	company: 'Google',
-	location: 'Bay Area, CA',
+	location: 'San Francisco, CA',
 	timeZone: 'America/Los_Angeles',
 	email: 'hi@jerryhan.co',
 	description:
-		'Jerry Han — Software Engineer at Google working on C++ systems and performance. Projects, experience, and small browser experiments.',
+		'Jerry Han — Software engineer at Google in San Francisco. Side projects, experience, and small interactive experiments.',
 	links: {
 		github: 'https://github.com/jerry-hannn',
 		linkedin: 'https://www.linkedin.com/in/gerald-han/',

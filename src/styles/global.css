@@ -867,6 +867,10 @@ dialog.cmd-dialog[open]:where(:not([data-closing])) {
 		padding-inline: 0 !important;
 	}
 
+	.career-skills-disclosure > .disclosure-summary {
+		display: none !important;
+	}
+
 	.disclosure-panel > .disclosure-body {
 		border-top: none !important;
 		padding-inline: 0 !important;
